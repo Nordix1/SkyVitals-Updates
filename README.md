@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight in plain English.
 
-[First launch](#first-launch) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Updates](#updates) · [Report a problem](#report-a-problem)
+[First launch](#first-launch) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem)
 
 > [!WARNING]
 > **Experimental software under active development.** SkyVitals and Thyra can make mistakes, miss faults or misinterpret a log. A graph or an answer cannot establish that an aircraft is safe to fly. You are responsible for your aircraft, settings and flight decisions. Read the [pilot responsibility notice](#pilot-responsibility) before use.
@@ -76,6 +76,18 @@ The app calculates the measurements. Thyra Pro helps interpret English questions
 
 <br clear="all">
 
+## Rate a reply
+
+Use **👍 Helpful** or **👎 Needs improvement** under Thyra’s answer. The first time, choose how to handle ratings. You can change your choice under **Feedback** at any time.
+
+- **Keep on this Mac** stores your rating locally. No report is sent.
+- **Share rated replies** sends each new rating to Airglow’s private beta inbox on Lovable Cloud. No GitHub account is needed. Reports include the app version, topic, axis and a random ID for that rating. For supported measurement answers and questions Thyra missed, the report can include up to 500 characters of the question and 1,500 of the answer.
+- **Change a vote** by choosing the other thumb. Select the same thumb again to remove it locally. Turning off sharing clears pending reports. Neither action recalls reports already received.
+
+SkyVitals screens text and withholds both excerpts if it detects sensitive information. Keep personal details out of rated messages because screening can miss them. Flight files, GPS channels, pilot notes, recaps and CLI dumps are excluded. Unrated conversations stay on your Mac.
+
+Pending reports retry when SkyVitals is running and expire after seven days. Reports older than 30 days are removed from the inbox nightly. A rating helps us check a response. It does not train Thyra automatically.
+
 ## Updates
 
 **Check for Updates…** looks for a signed update on GitHub Releases. **Check GitHub for Updates on Launch** is optional. SkyVitals verifies the release information and downloaded ZIP before offering to save it. You decide when to install it.
@@ -84,7 +96,7 @@ The app and the model are stored separately. A normal app update can reuse the e
 
 ## Report a problem
 
-[Open an issue](https://github.com/Nordix1/SkyVitals-Updates/issues/new) with your app version, macOS version, the view and axis you selected, what you expected and what happened. For a chat problem, include the preceding question and the exact reply.
+[Open an issue](https://github.com/Nordix1/SkyVitals-Updates/issues/new) with your app version, macOS version, the view and axis you selected, what you expected and what happened. For a chat problem, use the thumbs under the answer so you can report it privately.
 
 **Issues are public.** Remove names, aircraft identifiers, serial numbers, coordinates, home locations and personal file paths. Avoid posting raw flight logs. A cropped screenshot or a short reproduction is often enough.
 
@@ -92,8 +104,8 @@ The app and the model are stored separately. A normal app update can reuse the e
 
 SkyVitals is an experimental, post-flight analysis tool provided as is. Results may be incomplete or wrong. The pilot remains responsible for configuration changes, independent checks, compliance with applicable rules and the decision to fly. Never treat an AI response as flight clearance.
 
-To the extent permitted by applicable law, Air Glow and the developers accept no liability for flyaways, crashes, loss of control, injury, damage to property or equipment, lost data or other losses arising from use of the software or reliance on its output. Nothing in this notice limits rights or obligations that cannot legally be excluded.
+To the extent permitted by applicable law, Airglow and the developers accept no liability for flyaways, crashes, loss of control, injury, damage to property or equipment, lost data or other losses arising from use of the software or reliance on its output. Nothing in this notice limits rights or obligations that cannot legally be excluded.
 
 ---
 
-**Air Glow · SkyVitals Flight Studio**  ·  [Back to top](#skyvitals-flight-studio)
+**Airglow · SkyVitals Flight Studio**  ·  [Back to top](#skyvitals-flight-studio)
