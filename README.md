@@ -15,7 +15,7 @@
 
 ## First launch
 
-This page previews the R25 workflow. Public builds, when available, appear under [Releases](https://github.com/Nordix1/SkyVitals-Updates/releases). The green **Code** button downloads this guide and its images.
+This page previews the R26 workflow. Public builds, when available, appear under [Releases](https://github.com/Nordix1/SkyVitals-Updates/releases). The green **Code** button downloads this guide and its images.
 
 | What you need | What to expect |
 | --- | --- |
@@ -29,7 +29,7 @@ This page previews the R25 workflow. Public builds, when available, appear under
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R25 development builds are locally signed and have no Apple notarization. macOS may block them. If you cannot verify a build's origin, leave it closed.
+R26 development builds are locally signed and have no Apple notarization. macOS may block them. If you cannot verify a build's origin, leave it closed.
 
 ## Read a flight
 
@@ -90,9 +90,17 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 
 ## Updates
 
-**Check for Updates…** looks for a signed update on GitHub Releases. **Check GitHub for Updates on Launch** is optional. SkyVitals verifies the release information and downloaded ZIP before offering to save it. You decide when to install it.
+SkyVitals R26 Beta checks GitHub Releases when you open the app and once every 24 hours while it stays open. A recent check carries over when you restart. If you lose your connection, SkyVitals retries quietly. You can keep working offline.
 
-The app and the model are stored separately. A normal app update can reuse the existing verified model. A change to the model itself may require a new download.
+When a signed update is available, a banner shows the new version and file size.
+
+1. Choose **Download** to get the update directly in SkyVitals, or choose **Later** for a reminder on the next daily check.
+2. Save the verified ZIP. Quit SkyVitals, expand the ZIP and move the new app to **Applications**.
+3. Open the new app. Your saved flights and the existing verified Thyra Pro model stay on your Mac.
+
+In the app menu, **Check for Updates…** works at any time. **Automatically Check for Updates** is on by default and remembers a previous opt-out. The beta follows published beta and stable releases. Checks request public release information without attaching your logs, conversations or feedback. GitHub receives standard network request information. SkyVitals never silently replaces a running app.
+
+**Upgrading from R25?** Install R26 once to get the new automatic checks. R25 only looks for stable releases, and its startup check is off by default.
 
 ## Report a problem
 
