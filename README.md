@@ -15,7 +15,7 @@
 
 ## First launch
 
-This page previews **R27 Beta (0.71.0, build 101)**. No public app build is available yet. Future builds will appear under [Releases](https://github.com/Nordix1/SkyVitals-Updates/releases). The green **Code** button downloads this guide and its images.
+This page previews **R28 Beta (0.72.0, build 102)**. No public app build is available yet. Future builds will appear under [Releases](https://github.com/Nordix1/SkyVitals-Updates/releases). The green **Code** button downloads this guide and its images.
 
 | What you need | What to expect |
 | --- | --- |
@@ -29,7 +29,7 @@ This page previews **R27 Beta (0.71.0, build 101)**. No public app build is avai
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R27 development builds are locally signed and have no Apple notarization. macOS may block them. If you cannot verify a build's origin, leave it closed.
+R28 development builds are locally signed and have no Apple notarization. macOS may block them. If you cannot verify a build's origin, leave it closed.
 
 ## Read a flight
 
@@ -90,17 +90,17 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 
 ## Updates
 
-**Moving from R26 to R27 takes one last manual install.** R26 can download a published update, but only R27 and later can install the next one. With a trusted copy of **SkyVitals-R27-Lite.zip**, quit R26, expand the ZIP and replace **SkyVitals Flight Studio.app** in a writable local **Applications** folder. Open R27 there. Your saved flights and verified Thyra Pro model stay on your Mac.
+**R28 checks once each time SkyVitals starts.** Switching windows, waking your Mac or reconnecting to the internet won’t trigger a check. If you start offline, keep working and choose **Check for Updates…** when you’re online, or wait for the next launch.
 
-**After that, you can update inside SkyVitals.** The beta checks GitHub Releases for signed beta and stable updates on launch and every 24 hours. A recent check carries over when you restart. If you lose your connection, SkyVitals retries quietly. You can keep working offline.
+**Upgrading from R26 or earlier?** Quit SkyVitals, expand the trusted app ZIP and replace **SkyVitals Flight Studio.app** in a writable local **Applications** folder. From R27 onward, SkyVitals can install signed updates from GitHub Releases after you approve them. Your saved flights and verified Thyra Pro model stay on your Mac.
 
-1. When the banner shows a new version and file size, finish any imports, model setup or edits. Choose **Install and Restart** to approve the update, or **Later** for a reminder on the next daily check.
+1. When the banner shows a new version and file size, finish any imports, model setup or edits. Choose **Install and Restart** to approve the update, or **Later** to dismiss the banner until the next launch or manual check.
 2. SkyVitals downloads and verifies the update. You can choose **Cancel** while it downloads or prepares the restart. If work is still open, finish it and try again.
 3. SkyVitals quits, replaces the app in place and reopens it. Allow 550 MB of free space on the app’s disk. If SkyVitals cannot write to the installation folder, choose **Save ZIP…** when offered and replace the app manually.
 
 **If the restart fails**, SkyVitals tries to restore the previous app. If the new app is still running and startup cannot be confirmed, SkyVitals keeps both copies. Quit SkyVitals before restoring the previous app shown in Finder. Recovery covers the app only. Keep a separate backup of your flight library.
 
-In the app menu, **Check for Updates…** works at any time. **Automatically Check for Updates** is on by default and remembers a previous opt-out. Checks request public release information without attaching your logs, conversations or feedback. GitHub receives standard network request information.
+**Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
 ## Report a problem
 
