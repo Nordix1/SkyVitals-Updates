@@ -9,13 +9,13 @@
 > [!WARNING]
 > **Experimental software under active development.** SkyVitals and Thyra can make mistakes, miss faults or misinterpret a log. A graph or an answer cannot establish that an aircraft is safe to fly. You are responsible for your aircraft, settings and flight decisions. Read the [pilot responsibility notice](#pilot-responsibility) before use.
 
-![Overview showing the roll command, measured gyro response, overshoot marker and flight timeline](flight.png)
+![Overview showing the Step response, Stick response and Flight timeline buttons above a fitted roll curve](step-response.png)
 
-*An anonymized practice flight. At 00:15.445, the roll gyro kept moving after the command returned to zero. Select the image to inspect the full-size graph.*
+*Step response in R29. The curve peaks at 110.2% of target, then comes back close to the dashed line. The 291 windows support a fit. This recording has no qualifying stick stops, so it can’t tell us whether the quad bounced after a stick release.*
 
 ## First launch
 
-This page previews **R28 Beta (0.72.0, build 102)**. No public app build is available yet. Future builds will appear under [Releases](https://github.com/Nordix1/SkyVitals-Updates/releases). The green **Code** button downloads this guide and its images.
+This page previews **R29 Beta (0.73.0, build 103)**. No public app build is available yet. Future builds will appear under [Releases](https://github.com/Nordix1/SkyVitals-Updates/releases). The green **Code** button downloads this guide and its images.
 
 | What you need | What to expect |
 | --- | --- |
@@ -29,14 +29,23 @@ This page previews **R28 Beta (0.72.0, build 102)**. No public app build is avai
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R28 development builds are locally signed and have no Apple notarization. macOS may block them. If you cannot verify a build's origin, leave it closed.
+R29 development builds are locally signed and have no Apple notarization. macOS may block them. If you cannot verify a build's origin, leave it closed.
 
 ## Read a flight
 
 1. Press **⌘O** or choose **Open log** and select a Blackbox recording. If the file contains multiple flights, check the flight number before reading the graphs.
 2. Start with **Log checks**. Look for missing channels or timing gaps. Choose **Refresh measurements** if an older report asks for it. Keep the original log available.
-3. In **Overview**, select **Roll**, **Pitch** or **Yaw**. The dashed line shows the requested rate. The solid line shows the measured rate.
-4. Move through the numbered stops and choose **Inspect this stop**. In the example above, stop 3 shows **15.7 °/s** of roll overshoot. Compare the other stops before treating it as a pattern.
+3. In **Overview**, select **Roll**, **Pitch** or **Yaw**. Use the three buttons above the chart to choose what you want to inspect.
+
+| Button | What to look for |
+| --- | --- |
+| **Step response** · default | The fitted response to a sudden command. The dashed target is 1.0 (100%). A peak of 1.10 in the first 150 ms means 10% fitted overshoot. |
+| **Stick response** | The recorded command and gyro rate in °/s. Move through the numbered stops and choose **Inspect this stop** to see the original samples. |
+| **Flight timeline** | The whole recording in seconds. Pick a moment to inspect in Events. |
+
+![Stick response showing roll command, gyro rate, overshoot and timeline](flight.png)
+
+In this earlier **Stick response** example, stop 3 shows **15.7 °/s** of roll overshoot. Compare other stops before treating it as a pattern. A fitted curve can be available even when no individual stops qualify. Its peak alone cannot confirm a bounce. Choose **Bandwidth & delay** for a closer look at the fit in **Filters**.
 
 ## Check the filters
 
@@ -55,6 +64,10 @@ The band measurement summarizes many frequencies. A point on the spectrum descri
 <img align="right" src="thyra.png" alt="Thyra answering a roll filter question and following up on pitch in the same recording" width="302">
 
 Open **Ask Thyra** with a flight selected. Start with the question you actually have, then follow up.
+
+**“Explain the step response for this flight.”**
+
+Try this in **Overview → Step response**, then ask **“Is this OK?”** or **“Do I need to change anything?”** Check which axis Thyra used and whether the log contains recorded stops to compare with the fitted curve.
 
 **“Are my filters doing their job?”**
 
@@ -90,7 +103,7 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 
 ## Updates
 
-**R28 checks once each time SkyVitals starts.** Switching windows, waking your Mac or reconnecting to the internet won’t trigger a check. If you start offline, keep working and choose **Check for Updates…** when you’re online, or wait for the next launch.
+**R29 checks once each time SkyVitals starts.** Switching windows, waking your Mac or reconnecting to the internet won’t trigger a check. If you start offline, keep working and choose **Check for Updates…** when you’re online, or wait for the next launch.
 
 **Upgrading from R26 or earlier?** Quit SkyVitals, expand the trusted app ZIP and replace **SkyVitals Flight Studio.app** in a writable local **Applications** folder. From R27 onward, SkyVitals can install signed updates from GitHub Releases after you approve them. Your saved flights and verified Thyra Pro model stay on your Mac.
 
