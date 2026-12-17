@@ -20,9 +20,9 @@
 
 ## First launch
 
-**[Download SkyVitals R37 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R37/SkyVitals-R37-Lite.zip)** · 0.81.0 (build 111) · 13.3 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R37)
+**[Download SkyVitals R38 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R38/SkyVitals-R38-Lite.zip)** · 0.82.0 (build 112) · 13.3 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R38)
 
-Already using R27–R35 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
+Already using R27–R37 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
 
 | What you need | What to expect |
 | --- | --- |
@@ -36,7 +36,7 @@ Already using R27–R35 Beta? Open SkyVitals online and choose **Install and Res
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R37 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
+R38 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
 
 ## Read a flight
 
@@ -72,7 +72,9 @@ The band measurement summarizes many frequencies. A point on the spectrum descri
 
 Open **Ask Thyra** with a flight selected. Start with the question you actually have, then follow up.
 
-**New in R37** · Overview now shows separate **Filters** and **Tune** results. Click either one to see why. Try asking Thyra “Are my filters good?” and “Is my tune good enough?” A good filter result can sit beside an inconclusive tune when the log has too few comparable stick releases.
+**New in R38** · Ask “What needs attention?” and then “How do I fix it?” In **Overview**, click **Tune** to see which stops were comparable. When Thyra flags repeated overshoot, select a timestamp to open that exact stop in **Stick response**.
+
+**Filters** and **Tune** still have separate results. If a motor event or protective disarm pauses both checks, open **Log checks** from the shared **On hold** notice. A motor cutoff can be intentional.
 
 **“Explain the step response for this flight.”**
 
