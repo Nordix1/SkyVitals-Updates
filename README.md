@@ -20,9 +20,9 @@
 
 ## First launch
 
-**[Download SkyVitals R33 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R33/SkyVitals-R33-Lite.zip)** · 0.77.0 (build 107) · 13.2 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R33)
+**[Download SkyVitals R34 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R34/SkyVitals-R34-Lite.zip)** · 0.78.0 (build 108) · 13.2 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R34)
 
-Already using R27–R32 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
+Already using R27–R33 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
 
 | What you need | What to expect |
 | --- | --- |
@@ -36,7 +36,7 @@ Already using R27–R32 Beta? Open SkyVitals online and choose **Install and Res
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R33 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
+R34 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
 
 ## Read a flight
 
@@ -124,10 +124,10 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 
 ## Support SkyVitals
 
-**SkyVitals is free.** You can use every feature without a membership. SkyVitals shares no flight data when you open a support link.
+**SkyVitals is free.** You can use every feature without a membership. In R34, look for the coral heart and gold cup at the top right. Both links open in your browser without sending flight or chat data.
 
 - [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north) · Follow the project for GoPro LUTs, before-and-after comparisons from real flights, DaVinci Resolve guides and Blackbox breakdowns.
-- [Buy us a coffee](https://buymeacoffee.com/airglow) · Make a one-time contribution toward development and testing. You can also use the gold cup at the top right of the app.
+- [Buy us a coffee](https://buymeacoffee.com/airglow) · Make a one-time contribution toward development and testing.
 
 ## Report a problem
 
