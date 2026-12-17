@@ -20,9 +20,9 @@
 
 ## First launch
 
-**[Download SkyVitals R32 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R32/SkyVitals-R32-Lite.zip)** · 0.76.0 (build 106) · 13.2 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R32)
+**[Download SkyVitals R33 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R33/SkyVitals-R33-Lite.zip)** · 0.77.0 (build 107) · 13.2 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R33)
 
-Already using R27–R31 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
+Already using R27–R32 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
 
 | What you need | What to expect |
 | --- | --- |
@@ -36,7 +36,7 @@ Already using R27–R31 Beta? Open SkyVitals online and choose **Install and Res
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R32 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
+R33 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
 
 ## Read a flight
 
@@ -121,6 +121,10 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 **If the restart fails**, SkyVitals tries to restore the previous app. If the new app is still running and startup cannot be confirmed, SkyVitals keeps both copies. Quit SkyVitals before restoring the previous app shown in Finder. Recovery covers the app only. Keep a separate backup of your flight library.
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
+
+## Support SkyVitals
+
+If SkyVitals helped you tune your quad, you can [buy us a coffee](https://buymeacoffee.com/airglow). In R33, click the gold cup at the top right to open the same page in your browser. Support is optional. The link shares no flight data.
 
 ## Report a problem
 
