@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight in plain English.
 
-[First launch](#first-launch) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem)
+[First launch](#first-launch) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -124,7 +124,10 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 
 ## Support SkyVitals
 
-If SkyVitals helped you tune your quad, you can [buy us a coffee](https://buymeacoffee.com/airglow). In R33, click the gold cup at the top right to open the same page in your browser. Support is optional. The link shares no flight data.
+**SkyVitals is free.** You can use every feature without a membership. SkyVitals shares no flight data when you open a support link.
+
+- [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north) · Follow the project for GoPro LUTs, before-and-after comparisons from real flights, DaVinci Resolve guides and Blackbox breakdowns.
+- [Buy us a coffee](https://buymeacoffee.com/airglow) · Make a one-time contribution toward development and testing. You can also use the gold cup at the top right of the app.
 
 ## Report a problem
 
