@@ -20,9 +20,9 @@
 
 ## First launch
 
-**[Download SkyVitals R34 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R34/SkyVitals-R34-Lite.zip)** · 0.78.0 (build 108) · 13.2 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R34)
+**[Download SkyVitals R35 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R35/SkyVitals-R35-Lite.zip)** · 0.79.0 (build 109) · 13.2 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R35)
 
-Already using R27–R33 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
+Already using R27–R34 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
 
 | What you need | What to expect |
 | --- | --- |
@@ -36,7 +36,7 @@ Already using R27–R33 Beta? Open SkyVitals online and choose **Install and Res
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R34 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
+R35 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
 
 ## Read a flight
 
@@ -71,6 +71,8 @@ The band measurement summarizes many frequencies. A point on the spectrum descri
 <img align="right" src="thyra.png" alt="Thyra answering a roll filter question and following up on pitch in the same recording" width="302">
 
 Open **Ask Thyra** with a flight selected. Start with the question you actually have, then follow up.
+
+**New in R35** · Ask “How much did they remove?” after comparing filters, or “Did it bounce back?” after reviewing a fitted step response. Thyra now checks whether the log contains enough stick releases to answer the second question.
 
 **“Explain the step response for this flight.”**
 
@@ -124,7 +126,7 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 
 ## Support SkyVitals
 
-**SkyVitals is free.** You can use every feature without a membership. In R34, look for the coral heart and gold cup at the top right. Both links open in your browser without sending flight or chat data.
+**SkyVitals is free.** You can use every feature without a membership. Look for the coral heart and gold cup at the top right. Both links open in your browser without sending flight or chat data.
 
 - [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north) · Follow the project for GoPro LUTs, before-and-after comparisons from real flights, DaVinci Resolve guides and Blackbox breakdowns.
 - [Buy us a coffee](https://buymeacoffee.com/airglow) · Make a one-time contribution toward development and testing.
