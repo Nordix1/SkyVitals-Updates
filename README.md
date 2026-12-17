@@ -15,7 +15,9 @@
 
 ## First launch
 
-This page previews **R29 Beta (0.73.0, build 103)**. No public app build is available yet. Future builds will appear under [Releases](https://github.com/Nordix1/SkyVitals-Updates/releases). The green **Code** button downloads this guide and its images.
+**[Download SkyVitals R30 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R30/SkyVitals-R30-Lite.zip)** · 0.74.0 (build 104) · 13.1 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R30)
+
+Already using R27–R29 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
 
 | What you need | What to expect |
 | --- | --- |
@@ -29,7 +31,7 @@ This page previews **R29 Beta (0.73.0, build 103)**. No public app build is avai
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R29 development builds are locally signed and have no Apple notarization. macOS may block them. If you cannot verify a build's origin, leave it closed.
+R30 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
 
 ## Read a flight
 
@@ -103,7 +105,7 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 
 ## Updates
 
-**R29 checks once each time SkyVitals starts.** Switching windows, waking your Mac or reconnecting to the internet won’t trigger a check. If you start offline, keep working and choose **Check for Updates…** when you’re online, or wait for the next launch.
+**SkyVitals checks once each time SkyVitals starts.** Switching windows, waking your Mac or reconnecting to the internet won’t trigger a check. If you start offline, keep working and choose **Check for Updates…** when you’re online, or wait for the next launch.
 
 **Upgrading from R26 or earlier?** Quit SkyVitals, expand the trusted app ZIP and replace **SkyVitals Flight Studio.app** in a writable local **Applications** folder. From R27 onward, SkyVitals can install signed updates from GitHub Releases after you approve them. Your saved flights and verified Thyra Pro model stay on your Mac.
 
