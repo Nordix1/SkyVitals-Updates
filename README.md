@@ -20,9 +20,9 @@
 
 ## First launch
 
-**[Download SkyVitals R31 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R31/SkyVitals-R31-Lite.zip)** · 0.75.0 (build 105) · 13.1 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R31)
+**[Download SkyVitals R32 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R32/SkyVitals-R32-Lite.zip)** · 0.76.0 (build 106) · 13.2 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R32)
 
-Already using R27–R30 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
+Already using R27–R31 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
 
 | What you need | What to expect |
 | --- | --- |
@@ -36,7 +36,7 @@ Already using R27–R30 Beta? Open SkyVitals online and choose **Install and Res
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R31 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
+R32 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
 
 ## Read a flight
 
