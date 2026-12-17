@@ -20,9 +20,9 @@
 
 ## First launch
 
-**[Download SkyVitals R35 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R35/SkyVitals-R35-Lite.zip)** · 0.79.0 (build 109) · 13.2 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R35)
+**[Download SkyVitals R37 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R37/SkyVitals-R37-Lite.zip)** · 0.81.0 (build 111) · 13.3 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R37)
 
-Already using R27–R34 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
+Already using R27–R35 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
 
 | What you need | What to expect |
 | --- | --- |
@@ -36,7 +36,7 @@ Already using R27–R34 Beta? Open SkyVitals online and choose **Install and Res
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R35 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
+R37 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
 
 ## Read a flight
 
@@ -72,7 +72,7 @@ The band measurement summarizes many frequencies. A point on the spectrum descri
 
 Open **Ask Thyra** with a flight selected. Start with the question you actually have, then follow up.
 
-**New in R35** · Ask “How much did they remove?” after comparing filters, or “Did it bounce back?” after reviewing a fitted step response. Thyra now checks whether the log contains enough stick releases to answer the second question.
+**New in R37** · Overview now shows separate **Filters** and **Tune** results. Click either one to see why. Try asking Thyra “Are my filters good?” and “Is my tune good enough?” A good filter result can sit beside an inconclusive tune when the log has too few comparable stick releases.
 
 **“Explain the step response for this flight.”**
 
