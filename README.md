@@ -20,9 +20,9 @@
 
 ## First launch
 
-**[Download SkyVitals R38 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R38/SkyVitals-R38-Lite.zip)** · 0.82.0 (build 112) · 13.3 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R38)
+**[Download SkyVitals R39 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R39/SkyVitals-R39-Lite.zip)** · 0.83.0 (build 113) · 13.5 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R39)
 
-Already using R27–R37 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
+Already using R27–R38 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
 
 | What you need | What to expect |
 | --- | --- |
@@ -36,7 +36,7 @@ Already using R27–R37 Beta? Open SkyVitals online and choose **Install and Res
 
 **Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
 
-R38 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
+R39 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
 
 ## Read a flight
 
@@ -72,7 +72,9 @@ The band measurement summarizes many frequencies. A point on the spectrum descri
 
 Open **Ask Thyra** with a flight selected. Start with the question you actually have, then follow up.
 
-**New in R38** · Ask “What needs attention?” and then “How do I fix it?” In **Overview**, click **Tune** to see which stops were comparable. When Thyra flags repeated overshoot, select a timestamp to open that exact stop in **Stick response**.
+**New in R39** · Ask “Why does my quad float when I cut throttle?” Then try “What triggers Air Mode?” or “What else can I check?” Open **Overview → Dive review** to see the recorded throttle command, motor limits and any supported mixer comparison. The comparison estimates motor commands with the recorded corrections held fixed. It cannot predict actual descent or thrust.
+
+**Checking a tuning warning** · Ask “What needs attention?” and then “How do I fix it?” In **Overview**, click **Tune** to see which stops were comparable. When Thyra flags repeated overshoot, select a timestamp to open that exact stop in **Stick response**.
 
 **Filters** and **Tune** still have separate results. If a motor event or protective disarm pauses both checks, open **Log checks** from the shared **On hold** notice. A motor cutoff can be intentional.
 
