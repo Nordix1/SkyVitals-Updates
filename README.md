@@ -2,14 +2,14 @@
 
 # SkyVitals Flight Studio
 
-**What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight in plain English.
+**What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[First launch](#first-launch) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R43](#first-launch) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
 >
-> If she misses the point, use **👎** below the reply. Sharing is optional. [See what a rating sends](#rate-a-reply).
+> If a local answer misses the point, use **👎** below the reply. Sharing is optional. [See what a rating sends](#rate-a-reply).
 
 > [!WARNING]
 > **Experimental software under active development.** SkyVitals and Thyra can make mistakes, miss faults or misinterpret a log. A graph or an answer cannot establish that an aircraft is safe to fly. You are responsible for your aircraft, settings and flight decisions. Read the [pilot responsibility notice](#pilot-responsibility) before use.
@@ -20,23 +20,52 @@
 
 ## First launch
 
-**[Download SkyVitals R39 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R39/SkyVitals-R39-Lite.zip)** · 0.83.0 (build 113) · 13.5 MB · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R39)
+**[Download SkyVitals R43 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R43/SkyVitals-R43-Lite.zip)** · 0.87.0 (build 117) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R43)
 
-Already using R27–R38 Beta? Open SkyVitals online and choose **Install and Restart** when the update appears. The verified Thyra Pro model stays on your Mac. See [Updates](#updates) for earlier versions.
+Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
-| What you need | What to expect |
+For a new installation, expand the ZIP, move **SkyVitals Flight Studio** to **Applications** and open it. You need an Apple silicon Mac running macOS 26 or later. This beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
+
+## Local AI or ChatGPT Astra?
+
+Choose how Thyra answers on first launch. You can switch inside **Ask Thyra**. Both modes use the same flight measurements, calculated on your Mac.
+
+| | Local AI | ChatGPT Astra |
+| --- | --- | --- |
+| Try asking | “Are my filters doing their job?” | “Why can a peak remain after filtering, and which traces should I compare?” |
+| How it works | Uses the built-in tuning guide and your flight data. Works offline. | GPT-6.3 Astra interprets selected evidence after you review and send a request. Requires internet access. |
+| Setup | No account needed. Local Thyra Pro may download once. | Sign in with ChatGPT. No API key or Astra model download. Access and usage depend on your account and workspace. |
+
+### Ask Astra about a flight
+
+1. Choose **Use ChatGPT Astra**, then **Continue with ChatGPT**. Approve access in your browser. The Mac login Keychain stores the connection. Signing in sends no flight measurements.
+2. Select a flight and axis. In **Ask Thyra**, choose an available reasoning level and type your question. Higher levels can take longer and use more of your ChatGPT allowance or credits.
+3. Read the preview. Choose **Edit** to change your question or **Send to Astra** to approve this request. OpenAI receives your question, the selected axis, a summary of readings and checks across axes, relevant guide notes and up to three earlier eligible Astra exchanges. The app excludes the original Blackbox file and your private Local AI conversation. Keep personal details out of your question.
+4. Compare **Measured facts** with the interpretation. SkyVitals reconstructs the cited values from your recording. Ask about pitch filter delay and Thyra can offer to open the matching graph when available. You choose whether to open it.
+
+**Which answer should I trust?** SkyVitals calculates the filter and tune ratings locally. Those ratings control direct assessments, and the app substitutes its own assessment if it detects a conflicting recommendation. Astra cannot clear a protective warning or change your flight controller settings. An explanation can still be wrong. Check the selected flight, axis and graph before acting.
+
+**If Astra is unavailable**, select **Local AI** in the same chat. Switching modes does not resend a question. For a symptom without a recording or an incident review, use Local AI. You can sign out from the Astra account controls.
+
+### Set up Local AI
+
+Choose **Use Local AI** to use the offline guide immediately. SkyVitals checks for a compatible local Thyra Pro model. If needed, it downloads **5.68 GB** from Hugging Face and verifies the file. Allow at least 6.2 GB of free storage plus room for logs. We recommend 24 GB of unified memory for Thyra Pro. If setup stops, use **Retry** or **Retry setup** in **Local models**. The app respects an existing offline-only preference.
+
+**Teach Local** lets you save a short phrase that brings up a reviewed SkyVitals guide note. You can manage or forget it in **Thyra models**. Astra replies do not automatically train the local model.
+
+## When to stop tuning
+
+Ask “How are my filters?” and “Is my tune good enough?” separately. Then ask “Am I done tuning?”
+
+| Result | What it means for the pilot |
 | --- | --- |
-| Mac | Apple silicon with macOS 26 or later. We recommend 24 GB of unified memory for Thyra Pro. |
-| Internet | A new installation downloads **5.68 GB** from Hugging Face on first launch. Choose a suitable connection before opening the app. |
-| Storage | Allow at least 6.2 GB free for the model and setup, plus room for your logs. |
+| 🟢 **Good** | The evidence supports leaving these settings alone for the flying you recorded. |
+| 🟡 **Needs attention** | Thyra found a specific issue, such as repeated reversals after comparable stops. Inspect the relevant trace before changing gains. |
+| ⚪ **Insufficient evidence** | The recording leaves the question open. A missing measurement alone gives you no reason to retune. |
 
-1. Expand the SkyVitals app ZIP. Move **SkyVitals Flight Studio** to **Applications** and open it.
-2. Watch the setup banner. SkyVitals looks for a compatible local copy of Thyra Pro first. If needed, it downloads the model automatically, then checks its size, format and SHA-256 fingerprint.
-3. Wait for **Thyra Pro is ready**. Flight analysis and Thyra Offline are available during setup. Once verified, the model runs locally and stays on your Mac across app updates.
+Ordinary turns can show good tracking even when the log has few sharp stops. A 5% tolerance, 40 ms timing criterion and three stops per axis are engineering checks. They do not define success for every quad. A smooth turn still leaves hard braking untested. Review any motor or protective event in **Log checks** first.
 
-**Interrupted setup?** Choose **Retry** on the banner or **Retry setup** in **Local models**. A fully downloaded file can be verified again. An incomplete download may need to start over. A saved offline-only preference is respected.
-
-R39 Beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
+When both results are Good, motor temperatures stay normal and handling feels right in your usual flying, save that profile as your reference and enjoy flying.
 
 ## Read a flight
 
@@ -72,11 +101,11 @@ The band measurement summarizes many frequencies. A point on the spectrum descri
 
 Open **Ask Thyra** with a flight selected. Start with the question you actually have, then follow up.
 
-**New in R39** · Ask “Why does my quad float when I cut throttle?” Then try “What triggers Air Mode?” or “What else can I check?” Open **Overview → Dive review** to see the recorded throttle command, motor limits and any supported mixer comparison. The comparison estimates motor commands with the recorded corrections held fixed. It cannot predict actual descent or thrust.
+**Dive review** · Ask “Why does my quad float when I cut throttle?” Then try “What triggers Air Mode?” or “What else can I check?” Open **Overview → Dive review** to see the recorded throttle command, motor limits and any supported mixer comparison. The comparison estimates motor commands with the recorded corrections held fixed. It cannot predict actual descent or thrust.
 
 **Checking a tuning warning** · Ask “What needs attention?” and then “How do I fix it?” In **Overview**, click **Tune** to see which stops were comparable. When Thyra flags repeated overshoot, select a timestamp to open that exact stop in **Stick response**.
 
-**Filters** and **Tune** still have separate results. If a motor event or protective disarm pauses both checks, open **Log checks** from the shared **On hold** notice. A motor cutoff can be intentional.
+**Filters and Tune** have [separate ratings](#when-to-stop-tuning). A motor cutoff can be intentional. Review the event before judging the settings.
 
 **“Explain the step response for this flight.”**
 
@@ -104,13 +133,13 @@ The app calculates the measurements. Thyra Pro helps interpret English questions
 
 ## Rate a reply
 
-Use **👍 Helpful** or **👎 Needs improvement** under Thyra’s answer. The first time, choose how to handle ratings. You can change your choice under **Feedback** at any time.
+Use **👍 Helpful** or **👎 Needs improvement** under a Local AI answer. The first time, choose how to handle ratings. You can change your choice under **Feedback** at any time.
 
 - **Keep on this Mac** stores your rating locally. No report is sent.
 - **Share rated replies** sends each new rating to Airglow’s private beta inbox on Lovable Cloud. No GitHub account is needed. Reports include the app version, topic, axis and a random ID for that rating. For supported measurement answers and questions Thyra missed, the report can include up to 500 characters of the question and 1,500 of the answer.
 - **Change a vote** by choosing the other thumb. Select the same thumb again to remove it locally. Turning off sharing clears pending reports. Neither action recalls reports already received.
 
-SkyVitals screens text and withholds both excerpts if it detects sensitive information. Keep personal details out of rated messages because screening can miss them. Flight files, GPS channels, pilot notes, recaps and CLI dumps are excluded. Unrated conversations stay on your Mac.
+SkyVitals screens text and withholds both excerpts if it detects sensitive information. Keep personal details out of rated messages because screening can miss them. Flight files, GPS channels, pilot notes, recaps and CLI dumps are excluded. Unrated Local AI conversations stay on your Mac. Sending a request to Astra is a separate choice.
 
 Pending reports retry when SkyVitals is running and expire after seven days. Reports older than 30 days are removed from the inbox nightly. A rating helps us check a response. It does not train Thyra automatically.
 
@@ -130,14 +159,14 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 
 ## Support SkyVitals
 
-**SkyVitals is free.** You can use every feature without a membership. Look for the coral heart and gold cup at the top right. Both links open in your browser without sending flight or chat data.
+**SkyVitals is free.** Local analysis and chat require no membership. Optional Astra requests use your ChatGPT plan. Look for the coral heart and gold cup at the top right. Both links open in your browser without sending flight or chat data.
 
 - [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north) · Follow the project for GoPro LUTs, before-and-after comparisons from real flights, DaVinci Resolve guides and Blackbox breakdowns.
 - [Buy us a coffee](https://buymeacoffee.com/airglow) · Make a one-time contribution toward development and testing.
 
 ## Report a problem
 
-[Open an issue](https://github.com/Nordix1/SkyVitals-Updates/issues/new) with your app version, macOS version, the view and axis you selected, what you expected and what happened. For a chat problem, use the thumbs under the answer so you can report it privately.
+[Open an issue](https://github.com/Nordix1/SkyVitals-Updates/issues/new) with your app version, macOS version, the view and axis you selected, what you expected and what happened. For a Local AI problem, you can use the thumbs under the answer to report it privately.
 
 **Issues are public.** Remove names, aircraft identifiers, serial numbers, coordinates, home locations and personal file paths. Avoid posting raw flight logs. A cropped screenshot or a short reproduction is often enough.
 
