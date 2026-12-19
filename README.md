@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R44](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R45](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,7 +20,7 @@
 
 ## First launch
 
-**[Download SkyVitals R44 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R44/SkyVitals-R44-Lite.zip)** · 0.88.0 (build 118) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R44)
+**[Download SkyVitals R45 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R45/SkyVitals-R45-Lite.zip)** · 0.89.0 (build 119) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R45)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
@@ -50,7 +50,7 @@ Choose how Thyra answers on first launch. You can switch inside **Ask Thyra**. B
 
 ### Ask Astra about a flight
 
-1. Choose **Use ChatGPT Astra**, then **Continue with ChatGPT**. Approve access in your browser. The Mac login Keychain stores the connection. Signing in sends no flight measurements.
+1. Choose **Use ChatGPT Astra** and sign in with ChatGPT in your browser. SkyVitals keeps your login in memory until you sign out or quit. Keychain access is optional. To reuse or save a login, choose **Use or save a login in Keychain**. Signing in sends no flight measurements.
 2. Select a flight and axis. In **Ask Thyra**, choose an available reasoning level and type your question. Higher levels can take longer and use more of your ChatGPT allowance or credits.
 3. Read the preview. Choose **Edit** to change your question or **Send to Astra** to approve this request. OpenAI receives your question, the selected axis, a summary of readings and checks across axes, relevant guide notes and up to three earlier eligible Astra exchanges. The app excludes the original Blackbox file and your private Local AI conversation. Keep personal details out of your question.
 4. Compare **Measured facts** with the interpretation. SkyVitals reconstructs the cited values from your recording. Ask about pitch filter delay and Thyra can offer to open the matching graph when available. You choose whether to open it.
