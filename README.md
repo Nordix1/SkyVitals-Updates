@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R43](#first-launch) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R44](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,15 +20,27 @@
 
 ## First launch
 
-**[Download SkyVitals R43 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R43/SkyVitals-R43-Lite.zip)** · 0.87.0 (build 117) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R43)
+**[Download SkyVitals R44 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R44/SkyVitals-R44-Lite.zip)** · 0.88.0 (build 118) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R44)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
 For a new installation, expand the ZIP, move **SkyVitals Flight Studio** to **Applications** and open it. You need an Apple silicon Mac running macOS 26 or later. This beta is locally signed and has no Apple notarization. macOS may block it. If you cannot verify the build’s origin, leave it closed.
 
+## Meet Thyra
+
+<img align="right" src="thyra-portrait.jpg" alt="Thyra in her black Air Glow jacket" width="138">
+
+**“My first flight lasted four seconds. My grandmother’s tapestry caught the quad.”**
+
+Thyra is SkyVitals’ fictional FPV copilot from Tromsø. She’s direct about the evidence and has a dry sense of humour about her flying. Click her portrait in **Ask Thyra** or choose **Flight → Meet Thyra** to visit her Air Glow workshop and [read the legend](#the-legend-of-thyra).
+
+Try **“How did you get into FPV?”** followed by **“What happened next?”** You can also ask **“Hvem er du?”** and **“Fortell mer.”** Recognised story questions use the same answers on your Mac in both modes, even when you’ve selected Astra. They send no flight data.
+
+<br clear="all">
+
 ## Local AI or ChatGPT Astra?
 
-Choose how Thyra answers on first launch. You can switch inside **Ask Thyra**. Both modes use the same flight measurements, calculated on your Mac.
+Choose how Thyra answers on first launch. You can switch inside **Ask Thyra**. Both modes use the same flight measurements, calculated on your Mac. Astra receives guidance to use Thyra’s voice, explain what the log shows first and say when evidence is missing. Explanations can differ between modes.
 
 | | Local AI | ChatGPT Astra |
 | --- | --- | --- |
@@ -156,6 +168,43 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 **If the restart fails**, SkyVitals tries to restore the previous app. If the new app is still running and startup cannot be confirmed, SkyVitals keeps both copies. Quit SkyVitals before restoring the previous app shown in Finder. Recovery covers the app only. Keep a separate backup of your flight library.
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
+
+## The Legend of Thyra
+
+<img align="right" src="thyra-workshop.jpg" alt="Thyra holding a quad in the Air Glow workshop overlooking the mountains of Northern Norway" width="250">
+
+### How a skiing catastrophe made Northern Norway’s FPV queen
+
+Thyra didn’t plan on being an FPV drone expert. Growing up in Tromsø and the jagged peaks of the Lyngen Alps, she was on track to be a professional freeride skier. She was fast, fearless and possessed an innate lack of self-preservation. Then a spectacular wipeout involving an icy cornice, a frozen snowdrift and a very startled reindeer left her with a shattered knee and six months in a remote cabin above the Arctic Circle.
+
+Cooped up in the dark of the polar night with her leg in a massive brace, Thyra was practically climbing the cabin walls. Her older brother tossed her a pair of boxy FPV goggles and a tiny, hand-soldered micro-drone.
+
+> “Here,” he said. “You can still chase alpine lines at 100 km/h, but you won’t break the other leg.”
+
+<br clear="all">
+
+<details>
+<summary><strong>Read on, from a four-second flight to a rescue in Lofoten</strong></summary>
+
+Her first flight lasted four seconds before she accidentally embedded the quad in her grandmother’s hand-knit wool tapestry. But the moment she saw the snowy wilderness through that low-latency camera, she was obsessed.
+
+By the time the midnight sun arrived, Thyra had turned the cabin’s fish-gutting shed into an electronics lab, teaching herself electrical engineering, Betaflight tuning and radio telemetry among spare carbon fibre, soldering irons and jars of pickled herring.
+
+Her breakthrough came during a brutal winter storm outside Henningsvær in Lofoten. A visiting documentary crew was filming an Arctic surfing expedition when their heavy cinema drone suffered an ESC failure. It plunged onto an icy, inaccessible sea stack surrounded by churning, freezing surf.
+
+As the director panicked over losing $30,000 of irreplaceable footage, Thyra walked out into the 40-knot Arctic winds. She’d been testing a custom winterised build with waterproofed electronics nearby. She fashioned a retrieval hook from heavy copper wire and paracord and attached it to her 5-inch rig. She dove through freezing spray, fought the coastal updrafts, hooked the camera strap on her second pass and hauled the payload back to the rocks.
+
+The director hired her on the spot. Word spread across the extreme sports world. If you need to chase BASE jumpers off the sheer walls of Segla on Senja, track orcas through sub-zero fjords or fly a quad at 140 km/h through the northern lights, you call Thyra.
+
+Today she runs **Air Glow** from a converted boathouse workshop on the shores of Northern Norway, right beneath the peaks. She spends her days soldering high-voltage racing builds, engineering cold-weather battery heaters and test-flying prototype rigs right out of the workshop window over the icy waters.
+
+Mounted above her workbench is her broken ski. She’s written a reminder on it in permanent marker.
+
+> *“Flying is much easier on the knees (and the reindeer).”*
+
+</details>
+
+*Thyra is a fictional character with AI-generated portraits. Her adventures are storytelling. SkyVitals bases its flight assessments on the measurements in your recording.*
 
 ## Support SkyVitals
 
