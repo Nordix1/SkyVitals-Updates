@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R46](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R48](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,7 +20,7 @@
 
 ## First launch
 
-**[Download SkyVitals R46 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R46/SkyVitals-R46-Lite.zip)** · 0.90.0 (build 120) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R46)
+**[Download SkyVitals R48 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R48/SkyVitals-R48-Lite.zip)** · 0.92.0 (build 122) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R48)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
@@ -111,7 +111,9 @@ The band measurement summarizes many frequencies. A point on the spectrum descri
 
 <img align="right" src="thyra.png" alt="Thyra answering a roll filter question and following up on pitch in the same recording" width="302">
 
-Open **Ask Thyra** with a flight selected. Start with the question you actually have, then follow up.
+With a flight open, click the gold **Ask Thyra** button beside Export or press **⌘K**. From the flight library, the same button opens the offline guide.
+
+**Offline Blackbox help** · Choose **Workshop → Blackbox** in the guide or ask “Is motor output the same as RPM?” Follow up with “Give an example.” All eight topics include answers, examples and source references in English and Norwegian.
 
 **Dive review** · Ask “Why does my quad float when I cut throttle?” Then try “What triggers Air Mode?” or “What else can I check?” Open **Overview → Dive review** to see the recorded throttle command, motor limits and any supported mixer comparison. The comparison estimates motor commands with the recorded corrections held fixed. It cannot predict actual descent or thrust.
 
