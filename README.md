@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R49](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R50](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,7 +20,7 @@
 
 ## First launch
 
-**[Download SkyVitals R49 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R49/SkyVitals-R49-Lite.zip)** · 0.93.0 (build 123) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R49)
+**[Download SkyVitals R50 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R50/SkyVitals-R50-Lite.zip)** · 0.94.0 (build 124) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R50)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
@@ -82,9 +82,11 @@ When both results are Good, motor temperatures stay normal and handling feels ri
 
 ### Tuning with or without chirps
 
-Open an ordinary Blackbox flight to check tracking and stick releases. If the log also contains verified repeated chirps, **Chirp Tuning Assessment** shows the estimated step response, P/D balance, frequency response, motor limits and vibration. Expand an axis to inspect recovery after each sweep. For flights saved in earlier versions, choose **Refresh Chirp measurements from the original log**.
+Open an ordinary Blackbox flight to check tracking and stick releases. For repeated chirps, **Overview** shows estimated overshoot, a verdict for each axis and a **Next flight** recommendation. **Recheck** means a motor command reached a limit. **Show details** opens the timing, recovery, motor, vibration and PID measurements. For older flights, choose **Refresh Chirp measurements from the original log**.
 
-Import comparable chirp tests from the same quad and read **What to test next**. Ask Thyra “What improved since the last flight?” and follow up with “Pitch”. Check the displayed flight order. When several Betaflight settings change together, the comparison cannot tell you which one caused a difference.
+Ask Thyra “What should be adjusted?” A supported trial names one control and shows the current and proposed values. A test setting changes the sweep itself. Keep gains unchanged for that test and start a fresh comparison at the new amplitude. Back up your profile before changing anything. SkyVitals never writes to the flight controller.
+
+To compare flights, import repeated tests from the same quad. Ask “What improved since the last flight?” and check the flight order. Several simultaneous setting changes can obscure which change helped.
 
 ## Read a flight
 
