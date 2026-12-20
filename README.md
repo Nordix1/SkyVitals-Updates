@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R48](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R49](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,7 +20,7 @@
 
 ## First launch
 
-**[Download SkyVitals R48 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R48/SkyVitals-R48-Lite.zip)** · 0.92.0 (build 122) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R48)
+**[Download SkyVitals R49 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R49/SkyVitals-R49-Lite.zip)** · 0.93.0 (build 123) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R49)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
@@ -73,11 +73,18 @@ Ask “How are my filters?” and “Is my tune good enough?” separately. Then
 | --- | --- |
 | 🟢 **Good** | The evidence supports leaving these settings alone for the flying you recorded. |
 | 🟡 **Needs attention** | Thyra found a specific issue, such as repeated reversals after comparable stops. Inspect the relevant trace before changing gains. |
+| 🔵 **Chirp measured** | Verified repeated sweeps support a separate tuning assessment, even without sharp stick releases. |
 | ⚪ **Insufficient evidence** | The recording leaves the question open. A missing measurement alone gives you no reason to retune. |
 
 Ordinary turns can show good tracking even when the log has few sharp stops. A 5% tolerance, 40 ms timing criterion and three stops per axis are engineering checks. They do not define success for every quad. A smooth turn still leaves hard braking untested. Review any motor or protective event in **Log checks** first.
 
 When both results are Good, motor temperatures stay normal and handling feels right in your usual flying, save that profile as your reference and enjoy flying.
+
+### Tuning with or without chirps
+
+Open an ordinary Blackbox flight to check tracking and stick releases. If the log also contains verified repeated chirps, **Chirp Tuning Assessment** shows the estimated step response, P/D balance, frequency response, motor limits and vibration. Expand an axis to inspect recovery after each sweep. For flights saved in earlier versions, choose **Refresh Chirp measurements from the original log**.
+
+Import comparable chirp tests from the same quad and read **What to test next**. Ask Thyra “What improved since the last flight?” and follow up with “Pitch”. Check the displayed flight order. When several Betaflight settings change together, the comparison cannot tell you which one caused a difference.
 
 ## Read a flight
 
