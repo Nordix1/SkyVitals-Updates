@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R50](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R51](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,7 +20,7 @@
 
 ## First launch
 
-**[Download SkyVitals R50 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R50/SkyVitals-R50-Lite.zip)** · 0.94.0 (build 124) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R50)
+**[Download SkyVitals R51 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R51/SkyVitals-R51-Lite.zip)** · 0.95.0 (build 128) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R51)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
@@ -91,8 +91,17 @@ To compare flights, import repeated tests from the same quad. Ask “What improv
 ## Read a flight
 
 1. Press **⌘O** or choose **Open log** and select a Blackbox recording. If the file contains multiple flights, check the flight number before reading the graphs.
-2. Start with **Log checks**. Look for missing channels or timing gaps. Choose **Refresh measurements** if an older report asks for it. Keep the original log available.
-3. In **Overview**, select **Roll**, **Pitch** or **Yaw**. Use the three buttons above the chart to choose what you want to inspect.
+2. Start with **Overview**. Read **Next step** or **Review before tuning**. Use **Ask Thyra why** to check the evidence. For older reports, choose **Refresh measurements** with the original log available.
+3. Open **Flight graphs** for the traces below. Choose **Expert mode** for Filter Lab, Log channels and Reference plots.
+
+### What to check in R51
+
+- **Battery voltage.** Select the pack size in Overview to see the average per cell. When a large drop appears under load, check the pack, connectors and voltage calibration before tuning. An average can hide a weak cell.
+- **Camera vibration.** On supported recordings, use the timestamp from **Camera vibration check** to inspect the same moment in your original video. A quiet filtered signal can coexist with vibration at the camera.
+- **Zero-throttle dives.** Open **Dive review** for motor commands and yaw corrections. Ground speed alone cannot tell you how fast you descended.
+- **Low-frequency vibration.** Choose the 0–100 Hz range in **Filters**. Ask Thyra which peaks track motor speed. Confirm the motor magnet count before changing the pole setting.
+
+### Flight graphs
 
 | Button | What to look for |
 | --- | --- |
@@ -132,7 +141,7 @@ With a flight open, click the gold **Ask Thyra** button beside Export or press *
 
 **“Explain the step response for this flight.”**
 
-Try this in **Overview → Step response**, then ask **“Is this OK?”** or **“Do I need to change anything?”** Check which axis Thyra used and whether the log contains recorded stops to compare with the fitted curve.
+Try this in **Overview → Flight graphs → Step response**, then ask **“Is this OK?”** or **“Do I need to change anything?”** Check which axis Thyra used and whether the log contains recorded stops to compare with the fitted curve.
 
 **“Are my filters doing their job?”**
 
