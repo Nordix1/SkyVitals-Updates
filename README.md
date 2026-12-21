@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R55](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R56](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,7 +20,7 @@
 
 ## First launch
 
-**[Download SkyVitals R55 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R55/SkyVitals-R55-Lite.zip)** · 0.99.0 (build 132) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R55)
+**[Download SkyVitals R56 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R56/SkyVitals-R56-Lite.zip)** · 0.100.0 (build 133) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R56)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
@@ -92,10 +92,11 @@ To compare flights, import repeated tests from the same quad. Ask “What improv
 
 1. Press **⌘O** or choose **Open log** and select a Blackbox recording. If the file contains multiple flights, check the flight number before reading the graphs.
 2. Start with **Overview**. Read **Next step** or **Review before tuning**. Use **Ask Thyra why** to check the evidence. For older reports, choose **Refresh measurements** with the original log available.
-3. Open **Flight graphs** for the traces below. Choose **Expert mode** for Filter Lab, Log channels and Reference plots.
+3. Click a category in the left sidebar to see its views. Choose **Overview → Flight timeline** to explore the full recording. Choose **Expert mode** for Filter Lab, Log channels and Reference plots.
 
-### What to check in R55
+### What to check in R56
 
+- **Graph shortcuts.** Click **Filters** in the left sidebar, then **Step response & delay** for the fitted curve or **Filter delay** for the estimated delay by axis. The selected view is highlighted in gold and follows changes on the page. Click the category again to close its list.
 - **Angle mode.** Choose **PID response → PID gains and output** or ask Thyra “Show my PIDs”. On eligible ordinary Angle flights, Overview shows recorded gains and estimated peaks relative to the target rotation rate. These percentages don’t measure tilt. **Braking untested** means no sharp stop qualified.
 - **Rate tracking.** The counts show how often the gyro followed a slowdown in the requested rotation rate. In Angle mode, self-leveling shapes that request. Ask Thyra “Can you read my PIDs in Angle mode?” for the details.
 - **Filters.** Estimated gyro delay is shown separately for each supported axis. The percentages compare raw and filtered gyro RMS on each available axis in the same 100–400 Hz interval. An upward arrow means vibration increased. A large reduction can coexist with a peak outside that range. Ask Thyra “How much vibration did my filters remove?” to see both measurements.
@@ -184,7 +185,9 @@ Pending reports retry when SkyVitals is running and expire after seven days. Rep
 
 **SkyVitals checks once each time SkyVitals starts.** Switching windows, waking your Mac or reconnecting to the internet won’t trigger a check. If you start offline, keep working and choose **Check for Updates…** when you’re online, or wait for the next launch.
 
-**Upgrading from R26 or earlier?** Quit SkyVitals, expand the trusted app ZIP and replace **SkyVitals Flight Studio.app** in a writable local **Applications** folder. From R27 onward, SkyVitals can install signed updates from GitHub Releases after you approve them. Your saved flights and verified Thyra Pro model stay on your Mac.
+**Seeing “Another update is already in progress”?** R56 fixes an updater lock issue, but your current version handles this upgrade. If the alert persists after the update has stopped, quit SkyVitals and follow the manual instructions below.
+
+**Manual installation or upgrading from R26 or earlier?** Quit SkyVitals, expand the trusted app ZIP and replace **SkyVitals Flight Studio.app** in a writable local **Applications** folder. From R27 onward, SkyVitals can install signed updates from GitHub Releases after you approve them. Your saved flights and verified Thyra Pro model stay on your Mac.
 
 1. When the banner shows a new version and file size, finish any imports, model setup or edits. Choose **Install and Restart** to approve the update, or **Later** to dismiss the banner until the next launch or manual check.
 2. SkyVitals downloads and verifies the update. You can choose **Cancel** while it downloads or prepares the restart. If work is still open, finish it and try again.
