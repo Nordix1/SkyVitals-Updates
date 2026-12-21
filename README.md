@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R53](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R55](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,7 +20,7 @@
 
 ## First launch
 
-**[Download SkyVitals R53 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R53/SkyVitals-R53-Lite.zip)** · 0.97.0 (build 130) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R53)
+**[Download SkyVitals R55 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R55/SkyVitals-R55-Lite.zip)** · 0.99.0 (build 132) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R55)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
@@ -94,16 +94,17 @@ To compare flights, import repeated tests from the same quad. Ask “What improv
 2. Start with **Overview**. Read **Next step** or **Review before tuning**. Use **Ask Thyra why** to check the evidence. For older reports, choose **Refresh measurements** with the original log available.
 3. Open **Flight graphs** for the traces below. Choose **Expert mode** for Filter Lab, Log channels and Reference plots.
 
-### What to check in R53
+### What to check in R55
 
-- **Tune.** Review how many releases the quad tracked and whether there were enough comparable sharp stops to judge braking. Ask Thyra “Analyse this log” for the main finding and next check.
-- **Filters.** The percentages compare raw and filtered gyro RMS on each available axis in the same 100–400 Hz interval. An upward arrow means vibration increased. A large reduction can coexist with a peak outside that range. Ask Thyra “How much vibration did my filters remove?” to see both measurements.
+- **Angle mode.** Choose **PID response → PID gains and output** or ask Thyra “Show my PIDs”. On eligible ordinary Angle flights, Overview shows recorded gains and estimated peaks relative to the target rotation rate. These percentages don’t measure tilt. **Braking untested** means no sharp stop qualified.
+- **Rate tracking.** The counts show how often the gyro followed a slowdown in the requested rotation rate. In Angle mode, self-leveling shapes that request. Ask Thyra “Can you read my PIDs in Angle mode?” for the details.
+- **Filters.** Estimated gyro delay is shown separately for each supported axis. The percentages compare raw and filtered gyro RMS on each available axis in the same 100–400 Hz interval. An upward arrow means vibration increased. A large reduction can coexist with a peak outside that range. Ask Thyra “How much vibration did my filters remove?” to see both measurements.
 - **Marked stops.** Choose a timestamp to open that axis in Stick response. The measured stop percentage compares the sustained rate error beyond the target with the peak command just before release. Check whether the same behaviour repeats in the same mode and throttle range before changing gains.
 - **Chirp tests.** Sweep overshoot is a fitted estimate. Ordinary tracking excludes detected sweeps and their recovery. A flight with both types of input keeps the two assessments separate.
-- **Battery voltage.** Select the pack size in Overview to see the average per cell. When a large drop appears under load, check the pack, connectors and voltage calibration before tuning. An average can hide a weak cell.
-- **Camera check.** Compare the typical vibration at steady throttle with the strongest raw gyro window. Choose its timestamp and check your original footage for shake. The gyro measures motion at the flight controller.
+- **Battery voltage.** The lowest logged sample is included even if it falls outside the displayed throttle bursts. Select the pack size in Overview to see the average per cell. When a large drop appears under load, check the pack, connectors and voltage calibration before tuning. An average can hide a weak cell.
+- **Camera check.** For flights saved before R54, choose **Refresh measurements** on both original logs. Ask Thyra “Compare vibration at matching throttle and RPM” to compare compatible flights. Compare the typical vibration at steady throttle with the strongest raw gyro window. Choose its timestamp and check your original footage for shake. The gyro measures motion at the flight controller.
 - **Zero-throttle dives.** Open **Dive review** for motor commands and yaw corrections. Ground speed alone cannot tell you how fast you descended.
-- **Low-frequency vibration.** When a peak follows motor speed below 100 Hz, its reduction is measured within ±5 Hz of the moving peak. Choose the timestamp to inspect the gyro and motor commands. A speed match alone cannot prove a motor fault. Confirm the magnet count before changing the pole setting.
+- **Low-frequency vibration.** The initial zero-throttle period is separated from peaks under load when timing and throttle are clear. When a peak follows motor speed below 100 Hz, its reduction is measured within ±5 Hz of the moving peak. Choose the timestamp to inspect the gyro and motor commands. A speed match alone cannot prove a motor fault. Confirm the magnet count before changing the pole setting.
 
 ### Flight graphs
 
