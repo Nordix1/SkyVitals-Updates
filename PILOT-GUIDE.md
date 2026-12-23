@@ -1,0 +1,147 @@
+# SkyVitals pilot guide
+
+[← Back to SkyVitals](README.md) · [When to stop tuning](#when-to-stop-tuning) · [Compare flights](#compare-flights) · [Thyra setup](#local-ai-or-chatgpt-astra) · [Feedback](#rate-a-reply) · [Updates](#updates)
+
+## Find a view
+
+Choose a category in the left sidebar to see its views. Press **⌘/** for **Find a tool…** or **⌘F** to find a saved flight. For a recording saved in an earlier beta, choose **Flight actions → Refresh measurements…** and select the original log if prompted.
+
+| Question | Where to look |
+| --- | --- |
+| What needs attention first? | **Overview** for the next step, then **Checks** for battery, motor and recording warnings |
+| Did the quad follow my inputs? | **PID response → Stick tracking** |
+| What happened after I centred the stick? | **Overview → Stick response** |
+| How does the fitted response look? | **Overview → Step response** or **Filters → Step response & delay** |
+| Which PIDs did I fly? | **PID response → PID gains and output** |
+| How did the chirp go? | **PID response → Chirp assessment** and **Frequency and phase** for verified sweeps |
+| Did a vibration get through? | **Filters → Gyro spectrum → Before & after** |
+| How much delay did filtering add? | **Filters → Filter delay** |
+| What happened at a particular time? | **Overview → Flight timeline** and **Events** |
+
+Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight → Export report…** to save a report.
+
+## Step response and stick releases
+
+These R61 views use the same simulated Blackbox recording. Each answers a different question.
+
+### How far does the fitted curve go past the target?
+
+![Fitted roll step response reaching 104.8 percent of target with 617 windows and 26 qualifying stops.](images/r61/step-response.png)
+
+The roll curve reaches **104.8% of target**. Subtract 100% to get **4.8% fitted overshoot**. The 617 windows support the fitted curve. They don’t represent 617 separate stick releases. The overall tune can still have insufficient evidence.
+
+### What happened when the pilot let go?
+
+![Roll stick response showing the fourth of 26 qualifying stops, with the command and gyro plotted together.](images/r61/stick-response.png)
+
+This is **stop 4 of 26**. None of the 26 roll stops was flagged. Select **Inspect this stop** to check the original samples. Look for the same behaviour in both directions at similar throttle before drawing a conclusion.
+
+**Angle mode** uses self-levelling to shape the requested rotation rate. You can read recorded gains and assess tracking during smooth turns. **Braking untested** means no sharp release qualified. The percentages describe the response relative to the requested rate. They are independent of the quad’s tilt angle.
+
+## Chirp tests
+
+![Chirp results with pitch rated high and a request to check the active profile.](images/r61/chirp.png)
+
+This second simulation has **four sweeps per axis**. Pitch overshoot is estimated at **7.3%**. The useful next step here is to verify the active profile. A low overshoot can also occur when the quad barely reaches the requested rate, so check response strength too.
+
+- **Ordinary flight** uses tracking and qualifying stick releases. Repeated copies of the same release count once.
+- **Verified chirp** uses the measured sweeps. It can give a result without any sharp stick releases. **Recheck** means a motor command reached a limit.
+- **Chirp + sticks** keeps the assessments separate. SkyVitals excludes detected sweeps and their recovery from ordinary tracking. A filename alone cannot establish a chirp test.
+
+Ask **“What should I change?”** A supported trial names one control and gives the current and proposed values. If the recommendation changes sweep strength, keep gains unchanged and start a fresh comparison at that amplitude. Back up your Betaflight profile first. SkyVitals never writes to your flight controller.
+
+## Check the filters
+
+![Unfiltered and filtered roll gyro spectrum with the cursor near 170 Hz.](images/r61/spectrum.png)
+
+At **169.922 Hz**, the unfiltered gyro spectrum reads **−14.47 dB** and the filtered spectrum reads **−35.59 dB**. SkyVitals reports **+21.13 dB of attenuation** at the cursor using the unrounded values. A different peak can remain elsewhere. The 100–400 Hz RMS percentage summarises a whole band and leaves out peaks below 100 Hz.
+
+![Estimated gyro filter delay for roll, pitch and yaw, with separate D-term estimates.](images/r61/filter-delay.png)
+
+The estimated gyro delay in this example is **2.00 ms on roll**, **1.88 ms on pitch** and **1.38 ms on yaw**. These estimates cover the gyro filter path only. A dash means no reliable value is available. Compare delay with the vibration that remains on the same axis.
+
+**A peak below 100 Hz** can follow motor speed. Choose its timestamp to compare gyro traces with motor commands. When timing and throttle are clear, SkyVitals separates initial zero-throttle vibration from peaks under load. It measures reduction within ±5 Hz of a moving peak. A higher harmonic can also appear at a lower frequency because of the recording rate. Thyra holds the filter suggestion when the two explanations are hard to distinguish. Confirm the motor’s magnet count before changing the pole setting.
+
+## Other checks before tuning
+
+- **Voltage drops** — Check the pack, connectors and voltage calibration when voltage drops sharply under load. Select the cell count in Overview for the average per cell. An average can hide a weak cell.
+- **Camera shake** — Compare steady throttle with the strongest raw gyro window. Use its timestamp to check the original footage. The flight controller gyro measures movement at its own mounting point, so it cannot establish what reached the camera.
+- **Zero-throttle dives** — Open **Dive review** to inspect motor commands and yaw corrections. Ground speed alone cannot tell you how fast the quad descended.
+
+## When to stop tuning
+
+Ask “How are my filters?” and “Is my tune good enough?” separately. Then ask “Am I done tuning?”
+
+| Result | What it means for the pilot |
+| --- | --- |
+| 🟢 **Good** | The evidence supports leaving these settings alone for the flying you recorded. |
+| 🟡 **Needs attention** | Thyra found a specific issue, such as repeated reversals after comparable stops. Inspect the relevant trace before changing gains. |
+| 🔵 **Chirp measured** | Verified repeated sweeps support a separate tuning assessment, even without sharp stick releases. |
+| ⚪ **Insufficient evidence** | The recording leaves the question open. A missing measurement alone gives you no reason to retune. |
+
+Ordinary turns can show good tracking even when the log has few sharp stops. A 5% tolerance, 40 ms timing criterion and three stops per axis are engineering checks. They do not define success for every quad. A smooth turn still leaves hard braking untested. Review any motor or protective event in **Log checks** first.
+
+When both results are Good, motor temperatures stay normal and handling feels right in your usual flying, save that profile as your reference and enjoy flying.
+
+## Compare flights
+
+Select the older flight first in **Compare**. Check the timestamps, aircraft, propellers, pack and payload. Import order can be misleading. If you changed several settings at once, the comparison can show a difference without identifying which change caused it.
+
+Ask **“What improved since the last flight?”** or **“Compare vibration at matching throttle and RPM.”** When the usual throttle band has fewer than five matched pairs, SkyVitals can show another band where the flights overlap. Treat that as a clue until you have comparable readings at the load you care about.
+
+## Local AI or ChatGPT Astra?
+
+Choose how Thyra answers on first launch. You can switch inside **Ask Thyra**. Both modes use the same flight measurements, calculated on your Mac. Astra receives guidance to use Thyra’s voice, explain what the log shows first and say when evidence is missing. Explanations can differ between modes.
+
+| | Local AI | ChatGPT Astra |
+| --- | --- | --- |
+| Try asking | “Are my filters doing their job?” | “Why can a peak remain after filtering, and which traces should I compare?” |
+| How it works | Uses the built-in tuning guide and your flight data. Works offline. | GPT-6.3 Astra interprets selected evidence after you review and send a request. Requires internet access. |
+| Setup | No account needed. Local Thyra Pro may download once. | Sign in with ChatGPT. No API key or Astra model download. Access and usage depend on your account and workspace. |
+
+### Ask Astra about a flight
+
+1. Choose **Use ChatGPT Astra** and sign in with ChatGPT in your browser. SkyVitals keeps your login in memory until you sign out or quit. Keychain access is optional. To reuse or save a login, choose **Use or save a login in Keychain**. Signing in sends no flight measurements.
+2. Select a flight and axis. In **Ask Thyra**, choose an available reasoning level and type your question. Higher levels can take longer and use more of your ChatGPT allowance or credits.
+3. Read the preview under **Review data**. Choose **Edit** to change your question or **Send to Astra** to approve this request. OpenAI receives your question, the selected axis, a summary of readings and checks across axes, relevant guide notes and up to three earlier eligible Astra exchanges. The app excludes the original Blackbox file and your private Local AI conversation. Keep personal details out of your question.
+4. Compare **Measured facts** with the interpretation. SkyVitals reconstructs the cited values from your recording. Ask about pitch filter delay and Thyra can offer to open the matching graph when available. You choose whether to open it.
+
+**Which answer should I trust?** SkyVitals calculates the filter and tune ratings locally. Those ratings control direct assessments, and the app substitutes its own assessment if it detects a conflicting recommendation. Astra cannot clear a protective warning or change your flight controller settings. An explanation can still be wrong. Check the selected flight, axis and graph before acting.
+
+**If Astra is unavailable**, select **Local AI** in the same chat. Switching modes does not resend a question. For a symptom without a recording or an incident review, use Local AI. You can sign out from the Astra account controls.
+
+### Set up Local AI
+
+Choose **Use Local AI** to use the offline guide immediately. SkyVitals checks for a compatible local Thyra Pro model. If needed, it downloads **5.68 GB** from Hugging Face and verifies the file. Allow at least 6.2 GB of free storage plus room for logs. We recommend 24 GB of unified memory for Thyra Pro. If setup stops, use **Retry** or **Retry setup** in **Local models**. The app respects an existing offline-only preference.
+
+**Teach Local** lets you save a short phrase that brings up a reviewed SkyVitals guide note. You can manage or forget it in **Thyra models**. Astra replies do not automatically train the local model.
+
+## Rate a reply
+
+Use **👍 Helpful** or **👎 Needs improvement** under a Local AI answer. The first time, choose how to handle ratings. You can change your choice under **Feedback** at any time.
+
+- **Keep on this Mac** stores your rating locally. No report is sent.
+- **Share rated replies** sends each new rating to Airglow’s private beta inbox on Lovable Cloud. No GitHub account is needed. Reports include the app version, topic, axis and a random ID for that rating. For supported measurement answers and questions Thyra missed, the report can include up to 500 characters of the question and 1,500 of the answer.
+- **Change a vote** by choosing the other thumb. Select the same thumb again to remove it locally. Turning off sharing clears pending reports. Neither action recalls reports already received.
+
+SkyVitals screens text and withholds both excerpts if it detects sensitive information. Keep personal details out of rated messages because screening can miss them. Flight files, GPS channels, pilot notes, recaps and CLI dumps are excluded. Unrated Local AI conversations stay on your Mac. Sending a request to Astra is a separate choice.
+
+Pending reports retry when SkyVitals is running and expire after seven days. Reports older than 30 days are removed from the inbox nightly. A rating helps us check a response. It does not train Thyra automatically.
+
+## Updates
+
+In R27 or later, choose **Check for Updates…** while online. Checking at launch is optional. Back up your flight library before upgrading.
+
+1. When the banner shows a new version and file size, finish any imports, model setup or edits. Choose **Install and Restart** to approve the update, or **Later** to dismiss the banner until the next launch or manual check.
+2. SkyVitals downloads and verifies the update. You can choose **Cancel** while it downloads or prepares the restart. If work is still open, finish it and try again.
+3. SkyVitals quits, replaces the app in place and reopens it. Allow 550 MB of free space on the app’s disk. If SkyVitals cannot write to the installation folder, choose **Save ZIP…** when offered and replace the app manually.
+
+**If the restart fails**, SkyVitals tries to restore the previous app. If the new app is still running and startup cannot be confirmed, SkyVitals keeps both copies. Quit SkyVitals before restoring the previous app shown in Finder. Recovery covers the app only. Keep a separate backup of your flight library.
+
+**Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
+
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R61 ZIP and check its checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R61), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+
+---
+
+[Back to SkyVitals](README.md) · [Report a problem](README.md#report-a-problem) · [Pilot responsibility](README.md#pilot-responsibility)
