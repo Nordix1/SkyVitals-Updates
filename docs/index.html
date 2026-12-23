@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyVitals Flight Studio · Betaflight Blackbox analysis for Mac</title>
+<meta name="description" content="Read your Betaflight Blackbox logs, check vibration and PID response, and ask Thyra what to check next. Try three simulated FPV flights on your Mac.">
+<meta name="theme-color" content="#090f19">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://nordix1.github.io/SkyVitals-Updates/">
+<link rel="icon" href="media/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SkyVitals Flight Studio">
+<meta property="og:url" content="https://nordix1.github.io/SkyVitals-Updates/">
+<meta property="og:title" content="SkyVitals · Understand your quad">
+<meta property="og:description" content="See how your quad responded, what got through the filters and what to check before your next flight. Free Betaflight Blackbox analysis for Apple silicon Macs.">
+<meta property="og:image" content="https://nordix1.github.io/SkyVitals-Updates/media/share.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="SkyVitals Flight Studio with Thyra and an FPV quad above a Norwegian fjord">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nordix1.github.io/SkyVitals-Updates/media/share.jpg">
+<link rel="preload" href="media/skyvitals.jpg" as="image">
+<link rel="stylesheet" href="sky.css">
+<script defer src="sky.js"></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap mast">
+  <a class="brand" href="#top"><img alt="Air Glow" width="44" height="44" src="media/icon.png">SkyVitals</a>
+  <nav aria-label="Main"><a href="#studio">Studio</a><a href="#demo">Demo flights</a><a href="#faq">FAQ</a><a class="external" href="https://github.com/Nordix1/SkyVitals-Updates">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
+ </div>
+</header>
+<main id="main">
+ <section class="hero" aria-labelledby="headline">
+  <div class="scenery"></div>
+  <div class="wrap intro">
+   <div class="label">Betaflight Blackbox for Mac</div>
+   <h1 id="headline">Stop guessing.<br>Start understanding<br><em>your quad.</em></h1>
+   <p>See how your quad followed the sticks and which vibrations got through the filters. Ask Thyra what to check before your next flight.</p>
+   <div class="buttons">
+    <a class="button" id="get-app" href="https://github.com/Nordix1/SkyVitals-Updates/releases/download/R61/SkyVitals-R61-Lite.zip"><svg aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>
+    <a class="button ghost" href="#demo">Try a demo flight</a>
+   </div>
+   <div class="requirements">Free <span aria-hidden="true">·</span> <a id="release" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R61">R61 Beta</a> <span aria-hidden="true">·</span> Apple silicon <span aria-hidden="true">·</span> macOS 26+</div>
+   <a class="watch" href="#tour" id="watch"><svg aria-hidden="true"><use href="#play"/></svg>Watch it in action <span>0:30</span></a>
+  </div>
+ </section>
+ <section class="wrap studio" id="studio" aria-labelledby="inside">
+  <div class="lineup">
+   <h2 id="inside">Inside SkyVitals</h2>
+   <div class="views" role="group" aria-label="Select an app view">
+    <button aria-pressed="true" data-view="studio">Step response</button><button aria-pressed="false" data-view="stick">Stick stops</button><button aria-pressed="false" data-view="gyro">Filters</button>
+   </div>
+  </div>
+  <figure>
+   <a id="expand" href="media/studio.png" aria-label="Open the full-size app view"><img id="view" src="media/studio.png" width="1728" height="972" alt="SkyVitals with the roll step response, sidebar and Thyra explaining the 26 stops"></a>
+   <figcaption>
+    <p id="caption" aria-live="polite"><strong>4.8% fitted roll overshoot.</strong> None of the 26 stick releases showed sustained roll overshoot. Thyra found no reason to change roll gains on that evidence alone.</p>
+    <small>Rendered R61 views <br>Simulated flight</small>
+   </figcaption>
+  </figure>
+ </section>
+ <section id="tour" class="band" aria-labelledby="tour-title">
+  <div class="wrap split">
+   <div><div class="label">30-second walkthrough</div>
+    <h2 id="tour-title">Did the filters <br>catch that peak?</h2>
+    <p>Follow one vibration from the gyro graph to a conversation with Thyra. See what remained after filtering and how much delay it added.</p>
+    <a href="tour.txt" class="textlink">Read the transcript <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <video controls muted playsinline preload="none" width="1600" height="900" poster="media/poster.jpg" aria-label="Silent captioned SkyVitals filter walkthrough" src="media/tour.mp4"><a href="media/tour.mp4">Download the MP4</a></video>
+  </div>
+ </section>
+ <section class="wrap demos" id="demo" aria-labelledby="try">
+   <div class="label">Demo flights</div>
+   <div class="lineup"><h2 id="try">Try the same logs on your Mac.</h2>
+   <a class="button" href="demo/SkyVitals-Demo-Flights.zip" download><svg aria-hidden="true"><use href="#down"/></svg>Get all three <span>3.8 MB</span></a></div>
+   <p>Unzip the pack and press <kbd>⌘O</kbd> in SkyVitals. These simulated logs include no pilot data. Start with the ordinary flight or open both chirps in order.</p>
+   <ol class="flights">
+    <li><a href="demo/Freestyle.bbl" download><span class="num">01</span><span><b>Freestyle</b><small>Ordinary flight</small></span><span class="note">Check 26 roll stops, then ask about filter delay.</span><span class="file">2.2 MB <svg aria-hidden="true"><use href="#down"/></svg></span></a></li>
+    <li><a href="demo/Chirp.bbl" download><span class="num">02</span><span><b>Chirp</b><small>First test</small></span><span class="note">Look for the axis marked High after four sweeps per axis.</span><span class="file">3.0 MB <svg aria-hidden="true"><use href="#down"/></svg></span></a></li>
+    <li><a href="demo/Chirp-Repeat.bbl" download><span class="num">03</span><span><b>Chirp repeat</b><small>Second test</small></span><span class="note">Compare pitch overshoot and response time with the first test.</span><span class="file">3.0 MB <svg aria-hidden="true"><use href="#down"/></svg></span></a></li>
+   </ol>
+   <div class="comparison" id="compare">
+    <div><div class="label">Pitch comparison</div>
+     <h3>Less overshoot. <br>A slightly slower response.</h3>
+     <p>We increased pitch damping in the simulation. Both logs use the same commands, PID gains and filters. This example shows what SkyVitals can measure. It doesn’t establish which gain to change on your quad.</p>
+    </div>
+    <div class="chart" aria-label="Measurements from the two demo chirp flights">
+      <div class="legend"><span>First test</span><span>Repeat</span></div>
+      <h4>Estimated pitch overshoot</h4>
+      <div class="row"><i style="--value:91.25%"></i>7.3%</div>
+      <div class="row repeat"><i style="--value:43.75%"></i>3.5%</div>
+      <h4>Time to 50% of target</h4>
+      <div class="row"><i style="--value:89.2%"></i>22.3 ms</div>
+      <div class="row repeat"><i style="--value:92.8%"></i>23.2 ms</div>
+    </div>
+   </div>
+ </section>
+ <section class="band" id="faq" aria-labelledby="faq-title">
+  <div class="wrap questions">
+   <div><div class="label">Pilot FAQ</div><h2 id="faq-title">Before you start</h2>
+   <a class="textlink" href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md">Open the pilot guide <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+   <dl>
+    <dt>How do I install SkyVitals?</dt>
+    <dd>Check the <a id="notes" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R61">release notes and checksum</a>, unzip the download and move the app to Applications. R61 is ad hoc signed and has no Apple notarization. macOS may block it. If you can’t verify its origin, leave it closed.</dd>
+    <dt>What files can I open?</dt>
+    <dd>Use a Betaflight Blackbox recording such as a .bbl file. Ordinary flights work without chirps. Smooth Angle inputs can show tracking even when there are no sharp releases to assess. SkyVitals evaluates verified chirps separately.</dd>
+    <dt>Do I need an account or an internet connection?</dt>
+    <dd>Local analysis and the built-in guide work offline without an account. The separate Thyra Pro model may need a one-time 5.68 GB download. Allow at least 6.2 GB of free storage for setup.</dd>
+    <dt>Who sees my flight data?</dt>
+    <dd>The log stays on your Mac. If you choose ChatGPT Astra, you review the question, selected measurements and context before sending them. Sharing a rated reply is optional. <a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#rate-a-reply">See what gets shared.</a></dd>
+    <dt>Will SkyVitals change my settings?</dt>
+    <dd>No. SkyVitals never writes to your flight controller. The app and Thyra are experimental. Check the evidence yourself before changing settings. Only you can decide whether to fly.</dd>
+   </dl>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><div><strong>SkyVitals Flight Studio</strong> by Air Glow<small>Thyra is a fictional pilot. Her portrait is AI-generated.</small></div>
+ <div><a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/THYRA.md">Meet Thyra</a><a href="https://github.com/Nordix1/SkyVitals-Updates/issues/new">Report an issue</a><a href="https://github.com/Nordix1/SkyVitals-Updates#pilot-responsibility">Pilot responsibility</a></div></footer>
+</body>
+</html>

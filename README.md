@@ -1,55 +1,54 @@
-![SkyVitals · FPV Blackbox analysis for macOS. Thyra and an FPV quad above a Norwegian fjord.](images/r61/skyvitals.png)
+![SkyVitals · FPV Blackbox analysis for macOS. Thyra with a quad overlooking a Norwegian fjord.](docs/media/skyvitals.jpg)
 
 # SkyVitals Flight Studio
 
-**What should you change before the next flight?** Open a Betaflight Blackbox log on your Mac. See how closely the quad followed your sticks, which vibrations got through the filters and what Thyra recommends checking first.
+**Stop guessing. Start understanding your quad.**
 
-**[Download R61 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R61/SkyVitals-R61-Lite.zip)** · Free · Apple silicon · macOS 26 or later
+Open a Betaflight Blackbox log on your Mac. See how your quad followed your sticks, check which vibrations got through the filters and ask Thyra what to change before your next flight.
 
-[Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R61) · [Pilot guide](PILOT-GUIDE.md) · [Updates](PILOT-GUIDE.md#updates) · [Report a problem](#report-a-problem)
+**[Download R61 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R61/SkyVitals-R61-Lite.zip)** · **[Try a demo flight](https://nordix1.github.io/SkyVitals-Updates/demo/SkyVitals-Demo-Flights.zip)** · **[Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)**
 
-## First launch
+Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Pilot guide](PILOT-GUIDE.md) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R61)
 
-Unzip the download, move **SkyVitals Flight Studio** to **Applications** and open it. This beta is ad hoc signed and has no Apple notarization. macOS may block it. If you cannot verify the download’s origin, leave it closed.
+## Should I change my roll gains?
 
-1. Choose **Open flight log** (⌘O). If the file has several flights, select the one you want.
-2. Start in **Overview**. Check any battery or motor warnings before looking at tuning.
-3. Open **Ask Thyra** (⌘K) and ask **“What should I change?”** Then try **“How do I know it worked?”**
+![SkyVitals showing the Overview sidebar, the roll step response at 4.8% fitted overshoot and Thyra explaining why she would keep the current gains.](docs/media/studio.png)
+
+*R61 interface rendered with the simulated Freestyle.bbl flight.*
+
+The fitted curve peaks **4.8% above target**. Did the quad also overshoot when the pilot let go? SkyVitals found **no sustained overshoot in 26 roll stops**. Those stops alone give you no reason to change roll gains.
+
+1. Unzip the [demo flights](https://nordix1.github.io/SkyVitals-Updates/demo/SkyVitals-Demo-Flights.zip) and open **Freestyle.bbl** with **⌘O**.
+2. In **Overview**, compare **Step response** with **Stick response**.
+3. Press **⌘K** and ask Thyra **“How does my roll step response look?”** Then ask **“Do I need to change anything?”**
+
+## What changed between chirp tests?
+
+| Pitch measurement | Chirp.bbl | Chirp-Repeat.bbl |
+| --- | ---: | ---: |
+| Estimated overshoot | 7.3% | 3.5% |
+| Time to reach 50% of target | 22.3 ms | 23.2 ms |
+
+Pitch overshoot fell by **3.8 percentage points**. The response took **0.9 ms longer** to reach half the target. We changed only the simulated pitch damping. The PID settings stayed the same.
+
+[Compare the two test logs](PILOT-GUIDE.md#try-the-demo-flights) · [Check vibration and filter delay](PILOT-GUIDE.md#check-the-filters)
+
+## Frequently asked questions
+
+**How do I install the beta?** Unzip the Mac download and move **SkyVitals Flight Studio** to **Applications**. This beta is ad hoc signed and has no Apple notarization. macOS may block it. If you cannot verify its origin, leave it closed. [Update an existing installation](PILOT-GUIDE.md#updates)
+
+**Which logs work?** Open Betaflight Blackbox files with the **.bbl** or **.bfl** extension. Ordinary flights work without chirps. SkyVitals assesses verified sweeps separately, even without sharp stick releases.
+
+**Can I use Thyra offline?** Yes. The built-in guide works immediately. Local Thyra Pro may need a **5.68 GB** download. [Local AI setup](PILOT-GUIDE.md#set-up-local-ai)
+
+**Does my log leave my Mac?** SkyVitals analyses the file locally. ChatGPT Astra receives selected information only after you review and approve a request. [See what Astra receives](PILOT-GUIDE.md#ask-astra-about-a-flight) · [Feedback privacy](PILOT-GUIDE.md#rate-a-reply)
 
 > [!WARNING]
 > SkyVitals and Thyra are experimental. Check suggestions against the log before changing settings. SkyVitals never writes to the flight controller. [Pilot responsibility](#pilot-responsibility)
 
-## Does pitch need a change?
-
-*The examples on this page use R61 views rendered from two simulated Blackbox logs.*
-
-![Chirp assessment showing 2.4% roll, 7.3% pitch and 1.2% yaw overshoot. The recommendation is to keep settings and confirm the active profile.](images/r61/chirp.png)
-
-Pitch is the only axis marked **High**. The first step is to confirm the active Betaflight profile and match its P, I and D values to the log. That gives you a reliable starting point for a comparison.
-
-**Flying without chirps?** Open **Overview → Stick response** to see how the quad stopped after each release. Smooth Angle flights can still show tracking. SkyVitals assesses verified chirps separately, even if you never released the sticks sharply.
-
-[Compare the fitted curve with 26 recorded stops in the demo](PILOT-GUIDE.md#step-response-and-stick-releases)
-
-## Did the filters remove that peak?
-
-![Gyro spectrum comparing the unfiltered and filtered traces at approximately 170 Hz.](images/r61/spectrum.png)
-
-At **169.922 Hz**, the graph shows **+21.13 dB** of attenuation. That’s the reduction at this peak. Check **Filters → Filter delay** to see how much time filtering added on each axis.
-
-## Ask Thyra
-
-Try a follow-up in the same conversation. Here, Thyra keeps the flight and the question in mind when you switch from roll to pitch.
-
-<img src="images/r61/thyra.png" alt="Local Thyra estimates 2.00 ms of roll gyro filter delay. The pilot asks What about pitch? and gets 1.88 ms with a link to the pitch traces." width="510">
-
-**Local AI** works offline with the built-in guide. **ChatGPT Astra** uses your ChatGPT account and receives selected information only after you review and send a request. The original Blackbox file stays on your Mac.
-
-[Compare AI modes and setup](PILOT-GUIDE.md#local-ai-or-chatgpt-astra) · [What gets shared when I rate a reply?](PILOT-GUIDE.md#rate-a-reply)
-
 ## Meet Thyra
 
-<img align="right" src="thyra-portrait.jpg" alt="Thyra in an Air Glow jacket" width="112">
+<img align="right" src="docs/media/thyra.jpg" alt="Thyra in an Air Glow jacket" width="112">
 
 > “My first flight lasted four seconds. My grandmother’s tapestry caught the quad.”
 
@@ -62,6 +61,8 @@ Thyra is a fictional FPV pilot from Tromsø. Ask her **“How did you get into F
 [Follow Airglow FPV on Patreon](https://www.patreon.com/Airglow_north) for flight breakdowns and camera guides, or [buy us a coffee](https://buymeacoffee.com/airglow) to support development.
 
 ## Report a problem
+
+Use the thumbs under a Local AI answer to [rate the reply](PILOT-GUIDE.md#rate-a-reply). Sharing is optional.
 
 [Open a public issue](https://github.com/Nordix1/SkyVitals-Updates/issues/new) with your app and macOS versions, the steps you took and what happened. Crop screenshots to remove names, locations and aircraft identifiers. Keep raw logs private.
 

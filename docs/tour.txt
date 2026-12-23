@@ -1,0 +1,11 @@
+SkyVitals R61 • A simulated flight in 30 seconds
+
+00:00   How much work are your filters doing?
+00:03   In SkyVitals, press Command-O and open Freestyle.bbl from the sample flights. Start in Overview.
+00:07   Open Filters → Gyro spectrum → Before & after. The dashed amber trace shows the signal before filtering. The solid teal trace shows what remained.
+00:11   The cursor at 169.922 Hz shows +21.13 dB of attenuation at that peak. How much delay does filtering add?
+00:15   Press Command-K and ask Thyra, “How much filter delay do I have on roll?” The estimated roll gyro filter delay is 2.00 ms.
+00:19   In the same chat, ask “What about pitch?” The pitch gyro filter delay is estimated at 1.88 ms.
+00:23   Open Filters → Filter delay. The roll and pitch markers show those two estimates. They cover the gyro filter path only. Compare delay and remaining vibration before changing filters.
+
+This silent walkthrough uses R61 views rendered with simulated flight data.

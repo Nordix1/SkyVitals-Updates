@@ -2,7 +2,7 @@
 
 [← Back to SkyVitals](README.md)
 
-<img align="right" src="thyra-workshop.jpg" alt="Thyra holding a quad in the Air Glow workshop overlooking the mountains of Northern Norway" width="250">
+<img align="right" src="docs/media/workshop.jpg" alt="Thyra holding a quad in the Air Glow workshop overlooking the mountains of Northern Norway" width="250">
 
 ## How a skiing catastrophe made Northern Norway’s FPV queen
 

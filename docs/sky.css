@@ -1,0 +1,143 @@
+:root{color-scheme:dark;--base:#090f19;--panel:#101925;--border:#283445;--muted:#b4c2d5;--gold:#ffd069;--teal:#5edbc5;--white:#f7f9ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--base);color:var(--white);font:17px/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:#748394}
+a:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+a,button{-webkit-tap-highlight-color:transparent}
+img,video{max-width:100%;height:auto;display:block}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.wrap{width:min(88%,1160px);margin-inline:auto}
+.skip{position:absolute;left:8px;top:-100px;padding:10px;background:var(--base);z-index:5}
+.skip:focus{top:8px}
+h1,h2,h3,h4,p,ol,figure,dl,dd{margin:0}
+h1,h2,h3{font-weight:700;line-height:1.07;letter-spacing:-.048em;text-wrap:balance}
+h2{font-size:clamp(34px,3.6vw,50px)}
+h3{font-size:clamp(30px,2.8vw,39px)}
+p,dd{color:var(--muted);text-wrap:pretty}
+strong,b,dt{color:var(--white);font-weight:620}
+small{display:block;font-size:14px;line-height:1.55;color:var(--muted)}
+em{font-style:normal;color:var(--gold)}
+header{border-bottom:1px solid #ffffff18}
+.mast,.brand,nav,.external,.watch,.button,.buttons,.lineup,.requirements,.textlink,figcaption,.file,.views,.legend,footer,footer div+div{display:flex;align-items:center}
+.mast,.lineup,figcaption,footer{justify-content:space-between}
+.mast{min-height:76px}
+.brand,nav a,.button,.watch,.textlink,.flights a,footer a{text-decoration:none}
+.brand{gap:12px;font-size:25px;letter-spacing:-1.1px;font-weight:710}
+.brand img{border-radius:11px}
+nav,footer div+div{gap:clamp(20px,3vw,40px);font-size:15px;font-weight:500;color:#c6d2e2}
+.external{gap:4px}
+.external svg{width:16px}
+.hero{position:relative;isolation:isolate;max-width:1880px;margin:auto}
+.scenery{position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,var(--base) 0%,transparent 26%),linear-gradient(90deg,var(--base) clamp(39%,calc(115% - 860px),51%),#090f1969 59%,transparent 73%),url(media/skyvitals.jpg) right center/cover no-repeat}
+.intro{padding-block:clamp(64px,5.7vw,97px) clamp(72px,6.4vw,118px)}
+.label,.num{font:600 12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--gold);letter-spacing:.105em;text-transform:uppercase}
+.label{display:flex;align-items:center;gap:12px;margin-bottom:19px}
+.label:before{content:"";width:27px;height:2px;background:currentColor}
+h1{font-size:clamp(48px,5.1vw,76px);line-height:1.01;letter-spacing:-.057em}
+.intro p{font-size:clamp(17px,1.42vw,20px);line-height:1.48;max-width:min(49%,500px);margin:23px 0 30px;color:#ced9e9}
+.buttons{gap:12px;flex-wrap:wrap}
+.button{justify-content:center;gap:10px;background:var(--gold);color:#17170f;border-radius:11px;min-height:52px;padding:12px 22px;font-size:16px;font-weight:670;letter-spacing:-.012em;transition:background .15s ease}
+.button:hover{background:#ffe09a;color:#111}
+.ghost{background:#0e1929ad;color:var(--white);border:1px solid #536074}
+.ghost:hover{color:white;background:#253249}
+.requirements{gap:8px;font-size:14px;margin:14px 0 24px;color:var(--muted)}
+.watch,.textlink{width:fit-content;gap:9px;font-size:16px;font-weight:580}
+.watch span{color:var(--muted);font:13px ui-monospace,Menlo,monospace}
+.watch svg,.textlink{color:var(--gold)}
+.watch svg{width:23px;height:23px}
+.studio{padding-block:22px 78px}
+.lineup{gap:22px;flex-wrap:wrap;margin-bottom:25px}
+.studio h2{font-size:clamp(30px,3vw,40px)}
+.views{border-radius:11px;padding:4px;background:#141e2c;gap:2px}
+button{font:inherit;font-size:15px;font-weight:570;color:var(--muted);border:0;background:none;cursor:pointer;border-radius:8px;min-height:40px;padding-inline:17px}
+button:hover{color:white}
+button[aria-pressed=true]{background:#303849;color:var(--gold)}
+#expand{display:block;cursor:zoom-in}
+#view,video{width:100%;aspect-ratio:16/9;border-radius:16px;box-shadow:0 22px 65px #0003;outline:1px solid #ffffff29;outline-offset:-1px}
+figcaption{gap:26px;margin-top:21px;align-items:start}
+figcaption p{max-width:720px}
+figcaption small{flex:none;text-align:right}
+.band{background:var(--panel);border-block:1px solid #ffffff0c}
+.split,.comparison,.questions{display:grid;grid-template-columns: .82fr 1.18fr;gap:7%;align-items:center;padding-block:clamp(65px,7.5vw,106px)}
+.split p,.comparison p,.demos>.lineup+p{margin-top:18px}
+.textlink{margin-top:24px}
+.textlink:hover{text-decoration:underline}
+.demos{padding-block:clamp(68px,7.5vw,110px)}
+.demos .lineup{margin-bottom:0}
+.demos h2{font-size:clamp(34px,3.4vw,48px)}
+.demos .button span{font-size:13px;font-weight:500}
+.demos>.lineup+p{max-width:710px}
+kbd{border:1px solid #36455c;padding:2px 6px;border-radius:5px;font:14px ui-monospace,Menlo,monospace;color:var(--white)}
+.flights{list-style:none;padding:0;margin-top:38px}
+.flights li{border-top:1px solid var(--border)}
+.flights li:last-child{border-bottom:1px solid var(--border)}
+.flights a{display:grid;grid-template-columns:50px 1fr 2.35fr auto;align-items:center;gap:14px;padding:24px 8px}
+.flights a:hover{background:#ffffff05}
+.flights a:hover b{color:var(--gold)}
+.flights b{font-size:21px;letter-spacing:-.02em}
+.num{font-size:14px}
+.note{color:var(--muted)}
+.file{gap:22px;font-size:14px;font-weight:550}
+.file svg{color:var(--gold)}
+.comparison{padding-bottom:0;grid-template-columns:1fr 1fr}
+.chart{padding:clamp(23px,3vw,41px);border:1px solid var(--border);border-radius:16px;background:var(--panel)}
+.legend{gap:24px;font-size:14px;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--gold);margin-right:8px}
+.legend span+span:before,.row.repeat i{background:var(--teal)}
+h4{margin:26px 0 8px;font-weight:590}
+.row{font:15px/1.78 ui-monospace,Menlo,monospace;display:grid;grid-template-columns:1fr 80px;align-items:center;text-align:right}
+.row i{display:block;width:var(--value);height:9px;background:var(--gold);border-radius:3px}
+.questions{align-items:start;grid-template-columns:.75fr 1.25fr}
+dt{font-size:20px;line-height:1.35;letter-spacing:-.02em;margin-bottom:9px}
+dd+dt{padding-top:23px;border-top:1px solid #344051;margin-top:23px}
+footer{padding-block:50px;gap:32px;font-size:15px;color:var(--muted)}
+footer small{font-size:13px;margin-top:7px}
+footer div+div{flex-wrap:wrap;gap:18px}
+@media(min-width:1600px){.scenery{mask-image:linear-gradient(to left,transparent,#000 9%);background-position:center,center,right 30%}}
+@media(max-width:1040px){
+ .wrap{width:90%}.intro p{max-width:54%}.split,.comparison,.questions{gap:5%}
+ .flights a{grid-template-columns:34px 1fr 1.85fr auto}.file{gap:12px}
+ .buttons .button{padding-inline:16px}
+}
+@media(max-width:820px){
+ .intro{padding-block:56px}
+ h1{font-size:clamp(43px,5.8vw,49px)}
+ .intro p{max-width:56%}
+ .scenery{background:linear-gradient(0deg,var(--base) 0%,transparent 48%),linear-gradient(90deg,var(--base) 43%,#090f19b8 54%,transparent 74%),url(media/skyvitals.jpg) 85% top/auto 90% no-repeat}
+ .split,.questions,.comparison{grid-template-columns:1fr;gap:32px}
+ .split br,.comparison br{display:none}
+ .flights a{grid-template-columns:35px 1fr auto;gap:4px 14px}
+ .flights .note{grid-column:2/4;font-size:15px}.file{grid-row:1;grid-column:3}
+ .studio .lineup{align-items:start;flex-direction:column}
+ .intro .button{min-height:48px;font-size:15px}
+ footer{align-items:start;flex-direction:column}
+}
+@media(max-width:660px){
+ body{font-size:16px}.wrap{width:89%}
+ .mast{min-height:65px}.brand{font-size:21px;gap:8px}.brand img{width:36px;height:36px;border-radius:9px}
+ nav{gap:18px;font-size:14px}nav a:first-child,.external{display:none}
+ .scenery{inset:0 0 auto;height:clamp(276px,94vw,435px);background:linear-gradient(0deg,var(--base) 0%,#090f19c4 12%,transparent 38%),linear-gradient(90deg,var(--base) max(0px,100% - 480px),transparent max(1px,100% - 326px)),url(media/skyvitals.jpg) right top/auto 100% no-repeat}
+ .intro{padding-top:clamp(220px,78vw,352px);padding-bottom:40px}
+ .intro p{max-width:100%;font-size:17px;margin:18px 0 24px}
+ h1{font-size:clamp(33px,9.2vw,55px);line-height:1.04}
+ .label{font-size:11px;letter-spacing:.08em;margin-bottom:14px}
+ .label:before{width:19px}
+ .buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .buttons .button{padding-inline:6px;font-size:14px;gap:7px}
+ .requirements{font-size:13px;gap:6px;flex-wrap:wrap}
+ .views{width:100%;justify-content:space-between}
+ button{font-size:14px;padding-inline:6px;flex:1 0 auto}
+ #view,video{border-radius:9px}
+ figcaption{gap:10px;display:grid}
+ figcaption small{text-align:left;font-size:13px}
+ figcaption br{display:none}
+ .studio{padding-bottom:56px}
+ .flights a{padding-inline:0;grid-template-columns:25px 1fr auto;gap:7px 9px}
+ .demos .button{min-height:48px}
+ .flights b{font-size:19px}
+ footer div+div{font-size:14px}
+}
+@media(max-width:410px){.buttons{grid-template-columns:1fr}.views button{font-size:13px}.file{gap:6px;font-size:13px}.requirements{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

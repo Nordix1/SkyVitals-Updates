@@ -1,6 +1,18 @@
 # SkyVitals pilot guide
 
-[← Back to SkyVitals](README.md) · [When to stop tuning](#when-to-stop-tuning) · [Compare flights](#compare-flights) · [Thyra setup](#local-ai-or-chatgpt-astra) · [Feedback](#rate-a-reply) · [Updates](#updates)
+[← Back to SkyVitals](README.md) · [Demo flights](#try-the-demo-flights) · [When to stop tuning](#when-to-stop-tuning) · [Compare flights](#compare-flights) · [Thyra setup](#local-ai-or-chatgpt-astra) · [Feedback](#rate-a-reply) · [Updates](#updates)
+
+## Try the demo flights
+
+[Download all three flights as a ZIP](https://nordix1.github.io/SkyVitals-Updates/demo/SkyVitals-Demo-Flights.zip) or choose a file below. These are simulated Betaflight Blackbox recordings tested in R61. Unzip the bundle before opening a log with **⌘O**.
+
+| Demo file | What to try |
+| --- | --- |
+| [Freestyle.bbl](https://nordix1.github.io/SkyVitals-Updates/demo/Freestyle.bbl) | Start in **Overview → Step response** and select **Roll**. Switch to **Stick response** to inspect the 26 stops. |
+| [Chirp.bbl](https://nordix1.github.io/SkyVitals-Updates/demo/Chirp.bbl) | Open **PID response → Chirp assessment**. Find the pitch result across four sweeps. |
+| [Chirp-Repeat.bbl](https://nordix1.github.io/SkyVitals-Updates/demo/Chirp-Repeat.bbl) | Open **Compare** with **Chirp.bbl** first and this repeat second. Check pitch overshoot and response time together. |
+
+To follow the [30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour), open **Freestyle.bbl** and go to **Filters → Gyro spectrum → Before & after**. Press **⌘K** to ask Thyra **“How much filter delay do I have on roll?”** Follow up with **“What about pitch?”** Check both answers in **Filters → Filter delay**.
 
 ## Find a view
 
@@ -22,7 +34,7 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Step response and stick releases
 
-These R61 views use the same simulated Blackbox recording. Each answers a different question.
+These R61 views use the simulated **Freestyle.bbl** recording. Each answers a different question.
 
 ### How far does the fitted curve go past the target?
 
@@ -42,7 +54,7 @@ This is **stop 4 of 26**. None of the 26 roll stops was flagged. Select **Inspec
 
 ![Chirp results with pitch rated high and a request to check the active profile.](images/r61/chirp.png)
 
-This second simulation has **four sweeps per axis**. Pitch overshoot is estimated at **7.3%**. The useful next step here is to verify the active profile. A low overshoot can also occur when the quad barely reaches the requested rate, so check response strength too.
+**Chirp.bbl** has **four sweeps per axis**. Pitch overshoot is estimated at **7.3%**. The useful next step here is to verify the active profile. A low overshoot can also occur when the quad barely reaches the requested rate, so check response strength too.
 
 - **Ordinary flight** uses tracking and qualifying stick releases. Repeated copies of the same release count once.
 - **Verified chirp** uses the measured sweeps. It can give a result without any sharp stick releases. **Recheck** means a motor command reached a limit.
@@ -54,7 +66,7 @@ Ask **“What should I change?”** A supported trial names one control and give
 
 ![Unfiltered and filtered roll gyro spectrum with the cursor near 170 Hz.](images/r61/spectrum.png)
 
-At **169.922 Hz**, the unfiltered gyro spectrum reads **−14.47 dB** and the filtered spectrum reads **−35.59 dB**. SkyVitals reports **+21.13 dB of attenuation** at the cursor using the unrounded values. A different peak can remain elsewhere. The 100–400 Hz RMS percentage summarises a whole band and leaves out peaks below 100 Hz.
+In **Freestyle.bbl**, select **Roll** and **Before & after** with medium smoothing. At **169.922 Hz**, the unfiltered gyro spectrum reads **−14.47 dB** and the filtered spectrum reads **−35.59 dB**. SkyVitals reports **+21.13 dB of attenuation** at the cursor using the unrounded values. A different peak can remain elsewhere. The 100–400 Hz RMS percentage summarises a whole band and leaves out peaks below 100 Hz.
 
 ![Estimated gyro filter delay for roll, pitch and yaw, with separate D-term estimates.](images/r61/filter-delay.png)
 
@@ -86,6 +98,8 @@ When both results are Good, motor temperatures stay normal and handling feels ri
 ## Compare flights
 
 Select the older flight first in **Compare**. Check the timestamps, aircraft, propellers, pack and payload. Import order can be misleading. If you changed several settings at once, the comparison can show a difference without identifying which change caused it.
+
+In the demo pair, estimated pitch overshoot drops from **7.3%** to **3.5%** while the time to reach 50% of target rises from **22.3 ms** to **23.2 ms**. The simulation increases pitch damping while keeping the same PID settings. This illustrates the trade-off between overshoot and response time. It cannot tell you which gain to change on another quad.
 
 Ask **“What improved since the last flight?”** or **“Compare vibration at matching throttle and RPM.”** When the usual throttle band has fewer than five matched pairs, SkyVitals can show another band where the flights overlap. Treat that as a clue until you have comparable readings at the load you care about.
 
