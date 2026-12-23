@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R56](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R57](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,7 +20,7 @@
 
 ## First launch
 
-**[Download SkyVitals R56 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R56/SkyVitals-R56-Lite.zip)** · 0.100.0 (build 133) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R56)
+**[Download SkyVitals R57 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R57/SkyVitals-R57-Lite.zip)** · 0.101.0 (build 134) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R57)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
@@ -94,7 +94,12 @@ To compare flights, import repeated tests from the same quad. Ask “What improv
 2. Start with **Overview**. Read **Next step** or **Review before tuning**. Use **Ask Thyra why** to check the evidence. For older reports, choose **Refresh measurements** with the original log available.
 3. Click a category in the left sidebar to see its views. Choose **Overview → Flight timeline** to explore the full recording. Choose **Expert mode** for Filter Lab, Log channels and Reference plots.
 
-### What to check in R56
+### What to check in R57
+
+- **Find a graph.** Search for `filterdelay`, `stepresponse` or the name on the graph. Select **Stick response** or **Rate tracking** in Overview to open the corresponding view.
+- **Ask Thyra.** Choose **Explain this** in Filters for the selected graph, axis and interval. Ask “Why no sharp stops?” to see which stops qualified in your flight mode.
+- **Next step.** Overview, PID response, Thyra and exports use the same chirp plan. Let flight history load before reviewing the suggested change and what to check next.
+- **Motor peaks below 100 Hz.** Choose **Refresh measurements…** on saved logs to recheck for peaks masked by another tone. Confirm the pole count if prompted. A frequency match cannot prove a motor fault. Vibration comparisons can now retain more matched windows with the same throttle and motor speed limits.
 
 - **Graph shortcuts.** Click **Filters** in the left sidebar, then **Step response & delay** for the fitted curve or **Filter delay** for the estimated delay by axis. The selected view is highlighted in gold and follows changes on the page. Click the category again to close its list.
 - **Angle mode.** Choose **PID response → PID gains and output** or ask Thyra “Show my PIDs”. On eligible ordinary Angle flights, Overview shows recorded gains and estimated peaks relative to the target rotation rate. These percentages don’t measure tilt. **Braking untested** means no sharp stop qualified.
