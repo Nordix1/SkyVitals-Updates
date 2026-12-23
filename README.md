@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R58](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R59](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,7 +20,7 @@
 
 ## First launch
 
-**[Download SkyVitals R58 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R58/SkyVitals-R58-Lite.zip)** · 0.102.0 (build 135) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R58)
+**[Download SkyVitals R59 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R59/SkyVitals-R59-Lite.zip)** · 0.103.0 (build 136) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R59)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
@@ -94,7 +94,17 @@ To compare flights, import repeated tests from the same quad. Ask “What improv
 2. Start with **Overview**. Read **Next step** or **Review before tuning**. Use **Ask Thyra why** to check the evidence. For older reports, choose **Refresh measurements** with the original log available.
 3. Click a category in the left sidebar to see its views. Choose **Overview → Flight timeline** to explore the full recording. Choose **Expert mode** for Filter Lab, Log channels and Reference plots.
 
-### What to check in R58
+### What to check in R59
+
+Ask Thyra **“Next flight plan”** or open **Suggestions → Assessment**. You’ll see what to change or leave alone and what would count as an improvement. A voltage drop or incident takes priority over a tuning change.
+
+- **Ordinary flights.** When the evidence is thin, Thyra names the axis and the input to repeat. In Angle mode she can use smooth inputs to check rate tracking. Automatic slider comparisons need a reliable flight order and comparable stops.
+- **Chirp tests.** Check estimated overshoot by axis. If the yaw sweep hits a motor limit, the plan can suggest changing the test amplitude while leaving the PIDs alone. Eligible trials include a success check and when to restore the previous setting.
+- **Filters.** Ask **“What should I adjust in my filters for the next flight?”** For a peak below 100 Hz, check the frequency band and motor speed. If a different pole count fits, verify the magnets with power disconnected. A suggested RPM filter trial requires supporting data and includes a check for added delay.
+
+SkyVitals only recommends changes. It never writes settings to your flight controller.
+
+### Find a flight and compare recordings
 
 - **Flight library.** Choose **All flights** to filter by recording type, recording limits, pins or rate marks. **Verified chirps** includes mixed flights. Choose **Chirp + sticks** for mixed flights only. A filename cannot establish a chirp test.
 - **Search.** Try your aircraft name and `Angle` to find a measured Angle interval. Search across filenames, notes and pins. Your search stays in place when you return from Overview.
