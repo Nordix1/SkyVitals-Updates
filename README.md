@@ -4,7 +4,7 @@
 
 **What happened when you let go of the stick?** Open a Betaflight Blackbox log on your Mac, find the exact moment, then compare the pilot command with the gyro response. Ask Thyra about the same flight with **Local AI** or **ChatGPT Astra**.
 
-[Download R60](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
+[Download R61](#first-launch) · [Meet Thyra](#meet-thyra) · [Local AI or ChatGPT Astra?](#local-ai-or-chatgpt-astra) · [When to stop tuning](#when-to-stop-tuning) · [Read a flight](#read-a-flight) · [Check the filters](#check-the-filters) · [Ask Thyra](#ask-thyra) · [Rate a reply](#rate-a-reply) · [Updates](#updates) · [Report a problem](#report-a-problem) · [Airglow FPV on Patreon](https://www.patreon.com/Airglow_north)
 
 > [!IMPORTANT]
 > **Thyra chat is in early beta.** She can misunderstand simple questions, lose track of the axis or give an incorrect answer. We’re still working on how she understands follow-ups and explains the graphs. Check her answers against the recorded data before changing any settings. Never use a chat reply to decide whether it’s safe to fly.
@@ -20,7 +20,7 @@
 
 ## First launch
 
-**[Download SkyVitals R60 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R60/SkyVitals-R60-Lite.zip)** · 0.104.0 (build 137) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R60)
+**[Download SkyVitals R61 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R61/SkyVitals-R61-Lite.zip)** · 0.105.0 (build 138) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R61)
 
 Already using R27 or later? Open SkyVitals online and choose **Install and Restart** when prompted. Your saved flights and verified local model stay on this Mac. See [Updates](#updates) for earlier versions.
 
@@ -94,14 +94,17 @@ To compare flights, import repeated tests from the same quad. Ask “What improv
 2. Start with **Overview**. Read **Next step** or **Review before tuning**. Use **Ask Thyra why** to check the evidence. For older reports, choose **Refresh measurements** with the original log available.
 3. Click a category in the left sidebar to see its views. Choose **Overview → Flight timeline** to explore the full recording. Choose **Expert mode** for Filter Lab, Log channels and Reference plots.
 
-### What to check in R60
+### What to check in R61
 
-Ask Thyra **“What should I change?”** or **“Next flight plan”**. Both start with the same recommendation for the selected recording. Ask **“Why?”**, **“How do I know if it worked?”** or **“What if it gets worse?”** to check the reasoning and when to stop. A voltage warning or incident still comes first.
+Open a flight and ask Thyra **“What should I change?”**. Follow up with **“Why?”**, **“How much?”** or **“How do I know it worked?”**. If a check comes first, Thyra explains what to verify before suggesting a settings change.
 
-- **Filters.** Ask about a motor, axis or frequency below 100 Hz. If the stored peak doesn’t match, Thyra says so. When a dive shows uneven motor commands and a vibration peak, the plan covers both checks separately and holds filter changes.
-- **Chirp.** A yaw sweep that hits a motor limit can call for a change to the test signal. Thyra distinguishes that from changing PIDs and keeps incomplete recovery and vibration checks visible. This release also fixes a chat crash during repeated sweep comparisons.
-- **Ordinary flights.** Stops in one direction alone can’t justify a global PI adjustment. Smooth Angle inputs still count for rate tracking.
-- **Compare flights.** The earlier recording goes in A and the selected one in B. Matching flight controller details can help compare unnamed logs. That match alone can’t authorize a gain change. If flight order is uncertain, choose the pair manually.
+- **Battery dips.** A large percentage drop can trigger a warning even when five other dips reached lower voltages. The check also catches short drops near the end of a throttle burst.
+- **Motor vibration.** When a higher motor harmonic could appear below 100 Hz at the recorded sample rate, Thyra flags the ambiguity and holds the filter suggestion. Ask about a specific motor to see whether the evidence matches it.
+- **Ordinary flights.** Repeated copies of a stick release count once. Thyra checks both directions under similar load before suggesting a PI change. Smooth Angle inputs still count for tracking.
+- **Chirp tests.** A weak response can show very little overshoot. SkyVitals now calls out that weakness and distinguishes a change in sweep strength from a PID adjustment.
+- **Flight comparisons.** Recording times, controller details and the setup saved in the tuning notebook help decide whether a previous change is worth testing again. Conflicting propeller, battery or payload entries block the trial.
+
+For flights saved in an earlier beta, choose **Flight actions → Refresh measurements…** and select the original Blackbox log if prompted. This reruns the voltage and motor checks.
 
 SkyVitals never writes settings to your flight controller.
 
