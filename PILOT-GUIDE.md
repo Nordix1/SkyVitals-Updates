@@ -74,6 +74,17 @@ The estimated gyro delay in this example is **2.00 ms on roll**, **1.88 ms on pi
 
 **A peak below 100 Hz** can follow motor speed. Choose its timestamp to compare gyro traces with motor commands. When timing and throttle are clear, SkyVitals separates initial zero-throttle vibration from peaks under load. It measures reduction within ±5 Hz of a moving peak. A higher harmonic can also appear at a lower frequency because of the recording rate. Thyra holds the filter suggestion when the two explanations are hard to distinguish. Confirm the motor’s magnet count before changing the pole setting.
 
+## Check a flight against a CLI backup
+
+1. Open the original Blackbox recording. Choose **Link CLI** in Overview and open a Betaflight `dump all` or `diff all` export from the same controller. A full dump gives you more settings to compare.
+2. Check which backup matches the flight. Choose **Link A to flight**, or link B if that is the export you want to use. The reader checks controller identity, board and firmware. If a match cannot be established, you can still inspect the export separately.
+3. Choose **Edit setup** to add the motor rating in KV, total battery cell count, controller and ESC details. A flight controller export cannot tell you the actual motor rating or AM32 timing.
+4. Ask **Cross-check this flight**. Thyra shows which values match, which settings are missing and whether the logged rates match a different profile. An export can describe changes made after a recording.
+
+**What should I log next time?** identifies missing battery evidence. **Check dynamic notch** separates the notch count from its lower frequency limit. **Simulate gyro 0.75 and D-term 0.90** compares a specific pair within available conditions. A preview cannot predict motor temperature or simulate a dynamic notch change.
+
+The check runs locally. The notebook stores selected settings for this recording. **Manage CLI → Unlink CLI** removes that link. Earlier replies remain in chat history. No command is sent to your quad.
+
 ## Other checks before tuning
 
 - **Voltage drops** — Check the pack, connectors and voltage calibration when voltage drops sharply under load. Select the cell count in Overview for the average per cell. An average can hide a weak cell.
@@ -154,7 +165,7 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R61 ZIP and check its checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R61), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R64 ZIP and check its checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R64), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
 ---
 
