@@ -6,11 +6,13 @@
 
 Open a Betaflight Blackbox log on your Mac. See how your quad followed your sticks, check which vibrations got through the filters and ask Thyra what to change before your next flight.
 
-**[Download R65 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R65/SkyVitals-R65-Lite.zip)** · **[Try a demo flight](https://nordix1.github.io/SkyVitals-Updates/demo/SkyVitals-Demo-Flights.zip)** · **[Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)**
+**[Download R66 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R66/SkyVitals-R66-Lite.zip)** · **[Try a demo flight](https://nordix1.github.io/SkyVitals-Updates/demo/SkyVitals-Demo-Flights.zip)** · **[Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)**
 
-Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Pilot guide](PILOT-GUIDE.md) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R65)
+Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Pilot guide](PILOT-GUIDE.md) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R66)
 
-**New in R65** · [Check your RPM filter weights](PILOT-GUIDE.md#check-rpm-filter-weights). Open **Filters → Motor RPM events** and ask Thyra **“Are my RPM filter weights correct?”** See which motor vibrations get through and what to check before the next flight.
+**New in R66** · [Preview an RPM filter change](PILOT-GUIDE.md#preview-an-rpm-filter-change). Choose a flying priority, try one weight in the preview and ask Thyra **“Did my RPM weight change help?”** after a comparable flight.
+
+**R65** · [Check your RPM filter weights](PILOT-GUIDE.md#check-rpm-filter-weights). Open **Filters → Motor RPM events** and ask Thyra **“Are my RPM filter weights correct?”** See which motor vibrations get through and what to check before the next flight.
 
 **R64** · [Link a Betaflight CLI backup to a flight](PILOT-GUIDE.md#check-a-flight-against-a-cli-backup) to compare the recorded tune and rate settings. Ask Thyra to check short RPM dips in a chirp or preview two filter sliders together.
 

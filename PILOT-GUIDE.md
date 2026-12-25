@@ -29,6 +29,7 @@ Choose a category in the left sidebar to see its views. Press **⌘/** for **Fin
 | Did a vibration get through? | **Filters → Gyro spectrum → Before & after** |
 | How much delay did filtering add? | **Filters → Filter delay** |
 | Should I adjust RPM filter weights? | **Filters → Motor RPM events** |
+| What would one weight change do? | **Filters → Motor RPM events → Weight preview** |
 | What happened at a particular time? | **Overview → Flight timeline** and **Events** |
 
 Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight → Export report…** to save a report.
@@ -74,6 +75,19 @@ In **Freestyle.bbl**, select **Roll** and **Before & after** with medium smoothi
 The estimated gyro delay in this example is **2.00 ms on roll**, **1.88 ms on pitch** and **1.38 ms on yaw**. These estimates cover the gyro filter path only. A dash means no reliable value is available. Compare delay with the vibration that remains on the same axis.
 
 **A peak below 100 Hz** can follow motor speed. Choose its timestamp to compare gyro traces with motor commands. When timing and throttle are clear, SkyVitals separates initial zero-throttle vibration from peaks under load. It measures reduction within ±5 Hz of a moving peak. A higher harmonic can also appear at a lower frequency because of the recording rate. Thyra holds the filter suggestion when the two explanations are hard to distinguish. Confirm the motor’s magnet count before changing the pole setting.
+
+## Preview an RPM filter change
+
+1. **Choose your priority.** In **Flight setup → Flying priority**, leave **Automatic** selected or choose **General flying**, **Racing**, **Freestyle**, **Long range**, **Cinematic** or **Heavy lift / X8**. Record the setup and payload. Enter **None** for a flight without a payload.
+2. **Preview a single weight.** Open **Filters → Motor RPM events → Weight preview**. Pick the first, second or third harmonic and move its weight in steps of five. The preview estimates how that change affects noise and delay at the recorded motor speeds. It cannot predict motor temperature or how the quad will handle. SkyVitals leaves your flight controller unchanged.
+3. **Check whether to try it.** Ask Thyra **“Check RPM weights”**. Resolve any motor or telemetry warnings first. If **Overview** offers a trial, note the original setting and adjust only the suggested weight in Betaflight.
+4. **Check the result.** Import the next ordinary flight from the same controller and aircraft. Confirm that the setup and payload match and ask **“Did my RPM weight change help?”** SkyVitals uses flight timestamps to find the follow-up. An older recording, a chirp or a flight with a different load cannot settle the question.
+
+**Normal flight or chirp?** Both get an RPM weight check. In a chirp log, the measured 100–400 Hz rows separate complete windows inside verified sweeps from flight outside the sweeps and recovery. Boundary windows are excluded from both rows. The weight preview uses the full usable recording. A chirp never completes an ordinary-flight trial.
+
+**What does the result mean?** Thyra compares measured gyro, D-term, motor commands and delay at matched loads. It can suggest keeping or reverting a test, report that the weight was unchanged, or explain why the comparison is inconclusive. If RPM feedback drops out, check the hardware and telemetry first.
+
+Thyra has 22 new reviewed lessons available offline. They help explain filter choices without a model download.
 
 ## Check RPM filter weights
 
@@ -178,7 +192,7 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R65 ZIP and check its checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R65), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R66 ZIP and check its checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R66), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
 ---
 
