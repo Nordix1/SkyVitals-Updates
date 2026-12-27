@@ -2,19 +2,33 @@
 
 # SkyVitals Flight Studio
 
-**Stop guessing. Start understanding your quad.**
+Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-Open a Betaflight Blackbox log on your Mac. See how your quad followed your sticks, check which vibrations got through the filters and ask Thyra what to change before your next flight.
+**[Download R73 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R73/SkyVitals-R73-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R73) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
-**[Download R66 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R66/SkyVitals-R66-Lite.zip)** · **[Try a demo flight](https://nordix1.github.io/SkyVitals-Updates/demo/SkyVitals-Demo-Flights.zip)** · **[Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)**
+Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Pilot guide](PILOT-GUIDE.md) · [Release notes and checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R66)
+## Did a motor lose sync?
 
-**New in R66** · [Preview an RPM filter change](PILOT-GUIDE.md#preview-an-rpm-filter-change). Choose a flying priority, try one weight in the preview and ask Thyra **“Did my RPM weight change help?”** after a comparable flight.
+Open a recording and ask **“Did I have an ESC desync?”** In R73, Thyra compares the reported motor speed with the motor command and the quad’s motion. She also checks for nearby voltage dips, telemetry errors and impacts when those readings are available.
 
-**R65** · [Check your RPM filter weights](PILOT-GUIDE.md#check-rpm-filter-weights). Open **Filters → Motor RPM events** and ask Thyra **“Are my RPM filter weights correct?”** See which motor vibrations get through and what to check before the next flight.
+In these two simulated logs, **motor 3 reports a 91% RPM drop for 80 ms** at 3.25 seconds. Its command stays at 60%. The difference is what the quad does next.
 
-**R64** · [Link a Betaflight CLI backup to a flight](PILOT-GUIDE.md#check-a-flight-against-a-cli-backup) to compare the recorded tune and rate settings. Ask Thyra to check short RPM dips in a chirp or preview two filter sliders together.
+<img src="docs/media/r73-rpm.svg" width="720" alt="Simulated logs A and B show the same motor 3 RPM drop. Pitch stays near zero in A and reaches 192 degrees per second in B.">
+
+| Try the log | What Thyra finds | What to check first |
+| --- | --- | --- |
+| [A · RPM drop](https://nordix1.github.io/SkyVitals-Updates/demo/RPM-Drop.bbl) | Pitch stays on target. | Check the RPM signal and DShot telemetry. |
+| [B · RPM drop with pitch movement](https://nordix1.github.io/SkyVitals-Updates/demo/RPM-Drop-Pitch.bbl) | The quad pitches while the pilot asks for no rotation. | Possible loss of thrust. Inspect the prop, motor, wiring and ESC. |
+
+An RPM drop alone cannot prove ESC desync. If you lost control, keep the quad grounded until you find the cause. [How to read the motor check](PILOT-GUIDE.md#check-for-esc-desync)
+
+## What else can I ask Thyra?
+
+- **“Did you check the whole file?”** Review the recordings SkyVitals found and see where data is missing.
+- **“Is the 63 Hz pitch peak motor related?”** Check whether a peak follows motor speed and whether it repeats across comparable flights.
+- **“Did my RPM weight change help?”** [Preview a filter change](PILOT-GUIDE.md#preview-an-rpm-filter-change) and compare the next flight at a similar load.
+- **“What is an ESC desync?”** Get an explanation offline, even without a log.
 
 ## Should I change my roll gains?
 
@@ -37,7 +51,7 @@ The fitted curve peaks **4.8% above target**. Did the quad also overshoot when t
 
 Pitch overshoot fell by **3.8 percentage points**. The response took **0.9 ms longer** to reach half the target. We changed only the simulated pitch damping. The PID settings stayed the same.
 
-[Compare the two test logs](PILOT-GUIDE.md#try-the-demo-flights) · [Check vibration and filter delay](PILOT-GUIDE.md#check-the-filters)
+[Compare the two test logs](PILOT-GUIDE.md#try-the-demo-flights) · [Check vibration and filter delay](PILOT-GUIDE.md#check-the-filters) · [Link a CLI backup](PILOT-GUIDE.md#check-a-flight-against-a-cli-backup)
 
 ## Frequently asked questions
 

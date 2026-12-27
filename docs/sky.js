@@ -10,7 +10,7 @@ function pickRelease(releases) {
     const tag = r.tag_name;
     if (typeof tag !== 'string' || !/^R[1-9][0-9]{1,5}$/.test(tag)) continue;
     const number = Number(tag.slice(1));
-    if (number < 61 || (latest && latest.number >= number)) continue;
+    if (number < 73 || (latest && latest.number >= number)) continue;
     const path = repo + 'download/' + tag + '/';
     const zip = 'SkyVitals-' + tag + '-Lite.zip';
     const ready = name => r.assets.some(a => a && a.name === name && a.state === 'uploaded' &&
@@ -29,7 +29,8 @@ async function updateRelease() {
     });
     if (!response.ok) return;
     const result = pickRelease(await response.json());
-    if (!result) return;
+    const fallback = document.getElementById('release').textContent.match(/^R(\d+)\b/);
+    if (!result || (fallback && result.number < Number(fallback[1]))) return;
     document.getElementById('get-app').href = result.url;
     document.getElementById('release').textContent = result.label;
     for (const id of ['release','notes']) document.getElementById(id).href = result.notes;

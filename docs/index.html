@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SkyVitals Flight Studio · Betaflight Blackbox analysis for Mac</title>
-<meta name="description" content="Read your Betaflight Blackbox logs, check vibration and PID response, and ask Thyra what to check next. Try three simulated FPV flights on your Mac.">
+<meta name="description" content="Analyse Betaflight Blackbox logs on your Mac. Compare motor RPM, gyro response and vibration. Try two simulated RPM drops with Thyra.">
 <meta name="theme-color" content="#090f19">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://nordix1.github.io/SkyVitals-Updates/">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://nordix1.github.io/SkyVitals-Updates/media/share.jpg">
 <link rel="preload" href="media/skyvitals.jpg" as="image">
-<link rel="stylesheet" href="sky.css">
-<script defer src="sky.js"></script>
+<link rel="stylesheet" href="sky.css?v=73">
+<script defer src="sky.js?v=73"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -35,7 +35,7 @@
 <header>
  <div class="wrap mast">
   <a class="brand" href="#top"><img alt="Air Glow" width="44" height="44" src="media/icon.png">SkyVitals</a>
-  <nav aria-label="Main"><a href="#studio">Studio</a><a href="#demo">Demo flights</a><a href="#faq">FAQ</a><a class="external" href="https://github.com/Nordix1/SkyVitals-Updates">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
+  <nav aria-label="Main"><a href="#studio">Studio</a><a class="motor-nav" href="#motors">Motor check</a><a href="#demo">Demo flights</a><a href="#faq">FAQ</a><a class="external" href="https://github.com/Nordix1/SkyVitals-Updates">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
  </div>
 </header>
 <main id="main">
@@ -44,13 +44,27 @@
   <div class="wrap intro">
    <div class="label">Betaflight Blackbox for Mac</div>
    <h1 id="headline">Stop guessing.<br>Start understanding<br><em>your quad.</em></h1>
-   <p>See how your quad followed the sticks and which vibrations got through. Preview an RPM filter change, then ask Thyra if it helped on the next flight.</p>
+   <p>Open a flight log and ask Thyra what happened. Check motor RPM, vibration and stick response before you change the tune.</p>
    <div class="buttons">
-    <a class="button" id="get-app" href="https://github.com/Nordix1/SkyVitals-Updates/releases/download/R66/SkyVitals-R66-Lite.zip"><svg aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>
+    <a class="button" id="get-app" href="https://github.com/Nordix1/SkyVitals-Updates/releases/download/R73/SkyVitals-R73-Lite.zip"><svg aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>
     <a class="button ghost" href="#demo">Try a demo flight</a>
    </div>
-   <div class="requirements">Free <span aria-hidden="true">·</span> <a id="release" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R66">R66 Beta</a> <span aria-hidden="true">·</span> Apple silicon <span aria-hidden="true">·</span> macOS 26+</div>
+   <div class="requirements">Free <span aria-hidden="true">·</span> <a id="release" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R73">R73 Beta</a> <span aria-hidden="true">·</span> Apple silicon <span aria-hidden="true">·</span> macOS 26+</div>
    <a class="watch" href="#tour" id="watch"><svg aria-hidden="true"><use href="#play"/></svg>Watch it in action <span>0:30</span></a>
+  </div>
+ </section>
+ <section class="wrap motor-check" id="motors" aria-labelledby="motor-title">
+  <div>
+   <div class="label">New in R73 · Motor check</div>
+   <h2 id="motor-title">Did a motor lose sync?</h2>
+   <p>In both simulations, motor 3 reports a <strong>91% RPM drop for 80 ms</strong> while its command holds at 60%. Watch what happens to pitch.</p>
+   <p>Open each log and ask Thyra <strong>“Did I have an ESC desync?”</strong> The log can point to a loss of thrust. It can’t prove the ESC lost sync.</p>
+   <a class="textlink" href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#check-for-esc-desync">How to read the motor check <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="motor-logs">
+   <img src="media/r73-rpm.svg" width="720" height="386" alt="The same simulated RPM dip appears at 3.25 seconds in both logs. Pitch stays near zero in A and reaches 192 degrees per second in B.">
+   <a href="demo/RPM-Drop.bbl" download><span>A</span><div><strong>Pitch stays on target</strong><small>Check RPM telemetry first.</small></div><svg aria-hidden="true"><use href="#down"/></svg><span class="sr">Download log A</span></a>
+   <a href="demo/RPM-Drop-Pitch.bbl" download><span>B</span><div><strong>Unexpected pitch movement</strong><small>Inspect the prop, motor, wiring and ESC.</small></div><svg aria-hidden="true"><use href="#down"/></svg><span class="sr">Download log B</span></a>
   </div>
  </section>
  <section class="wrap studio" id="studio" aria-labelledby="inside">
@@ -80,9 +94,9 @@
  </section>
  <section class="wrap demos" id="demo" aria-labelledby="try">
    <div class="label">Demo flights</div>
-   <div class="lineup"><h2 id="try">Try the same logs on your Mac.</h2>
+   <div class="lineup"><h2 id="try">Try freestyle and chirp logs.</h2>
    <a class="button" href="demo/SkyVitals-Demo-Flights.zip" download><svg aria-hidden="true"><use href="#down"/></svg>Get all three <span>3.8 MB</span></a></div>
-   <p>Unzip the pack and press <kbd>⌘O</kbd> in SkyVitals. These simulated logs include no pilot data. Start with the ordinary flight or open both chirps in order.</p>
+   <p>Unzip the pack and press <kbd>⌘O</kbd> in SkyVitals. These simulated logs include no pilot data. Start with the ordinary flight or open both chirps in order. The two <a href="#motors">motor examples</a> are separate downloads.</p>
    <ol class="flights">
     <li><a href="demo/Freestyle.bbl" download><span class="num">01</span><span><b>Freestyle</b><small>Ordinary flight</small></span><span class="note">Check 26 roll stops, then ask about filter delay.</span><span class="file">2.2 MB <svg aria-hidden="true"><use href="#down"/></svg></span></a></li>
     <li><a href="demo/Chirp.bbl" download><span class="num">02</span><span><b>Chirp</b><small>First test</small></span><span class="note">Look for the axis marked High after four sweeps per axis.</span><span class="file">3.0 MB <svg aria-hidden="true"><use href="#down"/></svg></span></a></li>
@@ -110,13 +124,15 @@
    <a class="textlink" href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md">Open the pilot guide <svg aria-hidden="true"><use href="#out"/></svg></a></div>
    <dl>
     <dt>How do I install SkyVitals?</dt>
-    <dd>Check the <a id="notes" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R66">release notes and checksum</a>, unzip the download and move the app to Applications. R66 is ad hoc signed and has no Apple notarization. macOS may block it. If you can’t verify its origin, leave it closed.</dd>
+    <dd>Check the <a id="notes" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R73">release notes</a>, unzip the download and move the app to Applications. See the <a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#updates">R73 checksum</a>. The beta is ad hoc signed and has no Apple notarization. macOS may block it. If you can’t verify its origin, leave it closed.</dd>
+    <dt>Can I ask Thyra about a motor problem without a log?</dt>
+    <dd>Yes. Try “What is an ESC desync?” for an offline explanation. To check a particular flight, open the original recording with motor commands, RPM, gyro and setpoint. Keep the quad grounded after any unexplained loss of control.</dd>
     <dt>Can I preview a change before flying?</dt>
     <dd>Choose <strong>Filters → Motor RPM events → Weight preview</strong> to estimate how one weight affects noise and delay. If Thyra suggests a trial, import a comparable flight and ask <strong>“Did my RPM weight change help?”</strong> <a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#preview-an-rpm-filter-change">See the steps.</a></dd>
     <dt>How do I check my RPM filter weights?</dt>
     <dd>Open <strong>Filters → Motor RPM events</strong> or ask Thyra <strong>“Are my RPM filter weights correct?”</strong> If several motors report zero RPM despite active commands, inspect the drive system and telemetry first. <a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#check-rpm-filter-weights">Read the RPM guide.</a></dd>
     <dt>What files can I open?</dt>
-    <dd>Use a Betaflight Blackbox recording such as a .bbl file. Ordinary flights work without chirps. Smooth Angle inputs can show tracking even when there are no sharp releases to assess. SkyVitals evaluates verified chirps separately.</dd>
+    <dd>Use a Betaflight Blackbox recording in .bbl or .bfl format. Ordinary flights work without chirps. Smooth Angle inputs can show tracking even when there are no sharp releases to assess. SkyVitals evaluates verified chirps separately.</dd>
     <dt>Do I need an account or an internet connection?</dt>
     <dd>Local analysis and the built-in guide work offline without an account. The separate Thyra Pro model may need a one-time 5.68 GB download. Allow at least 6.2 GB of free storage for setup.</dd>
     <dt>Who sees my flight data?</dt>

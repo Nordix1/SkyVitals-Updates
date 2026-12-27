@@ -1,10 +1,10 @@
 # SkyVitals pilot guide
 
-[← Back to SkyVitals](README.md) · [Demo flights](#try-the-demo-flights) · [When to stop tuning](#when-to-stop-tuning) · [Compare flights](#compare-flights) · [Thyra setup](#local-ai-or-chatgpt-astra) · [Feedback](#rate-a-reply) · [Updates](#updates)
+[← Back to SkyVitals](README.md) · [Demo flights](#try-the-demo-flights) · [Motor check](#check-for-esc-desync) · [When to stop tuning](#when-to-stop-tuning) · [Compare flights](#compare-flights) · [Thyra setup](#local-ai-or-chatgpt-astra) · [Feedback](#rate-a-reply) · [Updates](#updates)
 
 ## Try the demo flights
 
-[Download all three flights as a ZIP](https://nordix1.github.io/SkyVitals-Updates/demo/SkyVitals-Demo-Flights.zip) or choose a file below. These are simulated Betaflight Blackbox recordings tested in R61. Unzip the bundle before opening a log with **⌘O**.
+[Download the freestyle and chirp examples as a ZIP](https://nordix1.github.io/SkyVitals-Updates/demo/SkyVitals-Demo-Flights.zip) or choose a file below. These are simulated Betaflight Blackbox recordings tested in R61. Unzip the bundle before opening a log with **⌘O**.
 
 | Demo file | What to try |
 | --- | --- |
@@ -21,6 +21,7 @@ Choose a category in the left sidebar to see its views. Press **⌘/** for **Fin
 | Question | Where to look |
 | --- | --- |
 | What needs attention first? | **Overview** for the next step, then **Checks** for battery, motor and recording warnings |
+| Did a motor lose speed unexpectedly? | **Overview → Motors** and [Thyra’s ESC desync check](#check-for-esc-desync) |
 | Did the quad follow my inputs? | **PID response → Stick tracking** |
 | What happened after I centred the stick? | **Overview → Stick response** |
 | How does the fitted response look? | **Overview → Step response** or **Filters → Step response & delay** |
@@ -75,6 +76,19 @@ In **Freestyle.bbl**, select **Roll** and **Before & after** with medium smoothi
 The estimated gyro delay in this example is **2.00 ms on roll**, **1.88 ms on pitch** and **1.38 ms on yaw**. These estimates cover the gyro filter path only. A dash means no reliable value is available. Compare delay with the vibration that remains on the same axis.
 
 **A peak below 100 Hz** can follow motor speed. Choose its timestamp to compare gyro traces with motor commands. When timing and throttle are clear, SkyVitals separates initial zero-throttle vibration from peaks under load. It measures reduction within ±5 Hz of a moving peak. A higher harmonic can also appear at a lower frequency because of the recording rate. Thyra holds the filter suggestion when the two explanations are hard to distinguish. Confirm the motor’s magnet count before changing the pole setting.
+
+## Check for ESC desync
+
+An ESC desync means the speed controller has lost track of the motor’s rotor timing. A Blackbox log can show signs of lost thrust, but it cannot establish the cause on its own.
+
+1. Open the original **.bbl** or **.bfl** file. If the file contains several recordings, ask **“Did you check the whole file?”** Select the recording that contains the incident. For an older saved flight, use **Flight actions → Refresh measurements…**.
+2. Ask **“Did I have an ESC desync?”** or name a motor and time, for example **“Did motor 3 lose sync at 3.25 s?”** Thyra checks the selected recording. Look for a large drop in reported RPM while the motor command stays high.
+3. Compare the requested motion with the gyro at that instant. If the quad still follows the command, check the RPM signal first. A sudden deviation makes lost thrust more plausible. A loose prop, mechanical fault or bad connection can look similar.
+4. Check the sequence. A shock before a drop can change the interpretation. If several readings vanish together, check shared telemetry and power. A commanded stop has a different signature. A voltage dip alone cannot establish a power cut.
+
+**Try it offline.** Download [A · RPM drop](https://nordix1.github.io/SkyVitals-Updates/demo/RPM-Drop.bbl) and [B · RPM drop with pitch movement](https://nordix1.github.io/SkyVitals-Updates/demo/RPM-Drop-Pitch.bbl). Open each in turn and ask the same desync question. These are separate 10-second simulations generated at 1 kHz. Both have an 80 ms drop in M3 at 3.25 s. Only B has the large pitch deviation. The samples demonstrate how the check works. Neither is a confirmed physical fault.
+
+Missing eRPM data, gaps and brief dropouts can leave the result open. A clean result cannot rule out desync. If a motor cut out or the quad lost control, keep it grounded, disconnect power and remove the props before inspecting the drive system. Leave PID, filter and ESC settings unchanged until the cause is understood.
 
 ## Preview an RPM filter change
 
@@ -192,7 +206,15 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R66 ZIP and check its checksum](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R66), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R73 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R73/SkyVitals-R73-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+
+**Verify the download before opening it.** R73 Beta is version 0.117.0, build 150. The ZIP is 20,171,625 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R73-Lite.zip` in Terminal. The SHA-256 should match this value.
+
+```text
+25fdf1b5b94b3bc163d822dc63e2e0098ee212f5358d93d4f580dcc36e8f9e6b
+```
 
 ---
 
