@@ -37,7 +37,9 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Continue a conversation
 
-In R76, open a flight and press **⌘K**. Give Thyra the details as you remember them. For example, if you felt a wobble, try this sequence in Local AI.
+Open a flight and press **⌘K**. With Thyra Pro enabled in Local AI, you can talk in English about your day at the field. Try naming your quad, correcting the name and asking about it later in the same chat. You can also use ChatGPT Astra. The two modes share Thyra’s character, though their wording may differ.
+
+Give Thyra details as you remember them. For a wobble, try this sequence in Local AI.
 
 | Your turn | What it adds |
 | --- | --- |
@@ -209,14 +211,14 @@ Choose how Thyra answers on first launch. You can switch inside **Ask Thyra**. B
 | | Local AI | ChatGPT Astra |
 | --- | --- | --- |
 | Try asking | “Are my filters doing their job?” | “Why can a peak remain after filtering, and which traces should I compare?” |
-| How it works | Uses the built-in tuning guide and your flight data. Works offline. | GPT-6.3 Astra interprets selected evidence after you review and send a request. Requires internet access. |
+| How it works | Uses the built-in tuning guide and your flight data. Thyra Pro can use recent conversation for casual replies on your Mac. | GPT-6.3 Astra interprets selected evidence after you review and send a request. Requires internet access. |
 | Setup | No account needed. Local Thyra Pro may download once. | Sign in with ChatGPT. No API key or Astra model download. Access and usage depend on your account and workspace. |
 
 ### Ask Astra about a flight
 
 1. Choose **Use ChatGPT Astra** and sign in with ChatGPT in your browser. SkyVitals keeps your login in memory until you sign out or quit. Keychain access is optional. To reuse or save a login, choose **Use or save a login in Keychain**. Signing in sends no flight measurements.
 2. Select a flight and axis. In **Ask Thyra**, choose an available reasoning level and type your question. Higher levels can take longer and use more of your ChatGPT allowance or credits.
-3. Read the preview under **Review data**. Choose **Edit** to change your question or **Send to Astra** to approve this request. OpenAI receives your question, the selected axis, a summary of readings and checks across axes, relevant guide notes and up to three earlier eligible Astra exchanges. The app excludes the original Blackbox file and your private Local AI conversation. Keep personal details out of your question.
+3. Read the preview under **Review data**. Choose **Edit** to change your question or **Send to Astra** to approve this request. The preview can include up to three earlier eligible Astra exchanges. **Review · Conversation** sends your message and that context without flight data. A flight review also includes the selected axis, a summary of readings and checks across axes, and relevant guide notes. The app excludes the original Blackbox file and your private Local AI conversation. Keep personal details out of your question.
 4. Compare **Measured facts** with the interpretation. SkyVitals reconstructs the cited values from your recording. Ask about pitch filter delay and Thyra can offer to open the matching graph when available. You choose whether to open it.
 
 **Which answer should I trust?** SkyVitals calculates the filter and tune ratings locally. Those ratings control direct assessments, and the app substitutes its own assessment if it detects a conflicting recommendation. Astra cannot clear a protective warning or change your flight controller settings. An explanation can still be wrong. Check the selected flight, axis and graph before acting.
@@ -226,6 +228,8 @@ Choose how Thyra answers on first launch. You can switch inside **Ask Thyra**. B
 ### Set up Local AI
 
 Choose **Use Local AI** to use the offline guide immediately. SkyVitals checks for a compatible local Thyra Pro model. If needed, it downloads **5.68 GB** from Hugging Face and verifies the file. Allow at least 6.2 GB of free storage plus room for logs. We recommend 24 GB of unified memory for Thyra Pro. If setup stops, use **Retry** or **Retry setup** in **Local models**. The app respects an existing offline-only preference.
+
+For lessons without an open flight, choose **Ask Thyra → Workshop → FPV guide**. The explanations work offline. Following a video link opens YouTube.
 
 **Teach Local** lets you save a short phrase that brings up a reviewed SkyVitals guide note. You can manage or forget it in **Thyra models**. Astra replies do not automatically train the local model.
 
@@ -253,14 +257,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R76 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R76/SkyVitals-R76-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R78 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R78/SkyVitals-R78-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R76 Beta is version 0.120.0, build 153. The ZIP is 20,306,091 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R78 Beta is version 0.122.0, build 155. The ZIP is 20,365,834 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R76-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R78-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-f8c24b401bc3e7a2d5dddfc82a1c53387aca21d34b4385bc4e07cafca731c892
+72a03e8fbeaefd7e98e82e6672ce8c7f2a48151963906e17a95292ce9ca7ff91
 ```
 
 ---

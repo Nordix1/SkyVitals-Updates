@@ -4,11 +4,13 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R76 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R76/SkyVitals-R76-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R76) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R78 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R78/SkyVitals-R78-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R78) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R76** · Tell Thyra **“My drone shakes on throttle.”** If she asks how it moves, reply **“Slow rocking.”** When she asks which axis, **“Pitch”** is enough. You can add details without starting over. [Try a follow-up](PILOT-GUIDE.md#continue-a-conversation)
+**New in R78** · With a recording open, press **⌘K** to chat in English. Thyra Pro can use recent conversation on your Mac. Try a nickname for your quad, ask about a flight, then come back to the nickname. ChatGPT Astra uses the same character description. Review each request before you send it.
+
+**Try a follow-up.** Tell Thyra **“My drone shakes on throttle.”** If she asks how it moves, try **“Slow rocking.”** When she asks which axis, **“Pitch”** is enough. [See the example](PILOT-GUIDE.md#continue-a-conversation)
 
 **Try it offline.** Open [Chirp.bbl](https://nordix1.github.io/SkyVitals-Updates/demo/Chirp.bbl), press **⌘K** and ask **“How good was my chirp test?”** Follow up with **“What about yaw?”**, **“Why?”** or **“What next?”** Thyra checks the sweeps separately from ordinary stick releases. [Read the results](PILOT-GUIDE.md#chirp-tests)
 
