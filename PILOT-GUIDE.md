@@ -37,7 +37,9 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Continue a conversation
 
-Open a flight and press **⌘K**. With Thyra Pro enabled in Local AI, you can talk in English about your day at the field. Try naming your quad, correcting the name and asking about it later in the same chat. You can also use ChatGPT Astra. The two modes share Thyra’s character, though their wording may differ.
+Open a flight and press **⌘K**. Try an English conversation with Thyra Pro on your Mac or ChatGPT Astra. Tell Thyra about a new quad, give it a nickname and change the name later. Talk about something else, then ask which name you chose.
+
+Each mode can use up to twelve of its own recent exchanges in casual chat. Long messages and privacy or safety checks may shorten this history. Type **start over** for a new topic. Your notes and open warnings stay in place.
 
 Give Thyra details as you remember them. For a wobble, try this sequence in Local AI.
 
@@ -211,14 +213,14 @@ Choose how Thyra answers on first launch. You can switch inside **Ask Thyra**. B
 | | Local AI | ChatGPT Astra |
 | --- | --- | --- |
 | Try asking | “Are my filters doing their job?” | “Why can a peak remain after filtering, and which traces should I compare?” |
-| How it works | Uses the built-in tuning guide and your flight data. Thyra Pro can use recent conversation for casual replies on your Mac. | GPT-6.3 Astra interprets selected evidence after you review and send a request. Requires internet access. |
+| How it works | Uses the built-in tuning guide and your flight data. Thyra Pro can use up to twelve recent local exchanges for casual replies on your Mac. | GPT-6.3 Astra interprets selected evidence after you review and send a request. Requires internet access. |
 | Setup | No account needed. Local Thyra Pro may download once. | Sign in with ChatGPT. No API key or Astra model download. Access and usage depend on your account and workspace. |
 
 ### Ask Astra about a flight
 
 1. Choose **Use ChatGPT Astra** and sign in with ChatGPT in your browser. SkyVitals keeps your login in memory until you sign out or quit. Keychain access is optional. To reuse or save a login, choose **Use or save a login in Keychain**. Signing in sends no flight measurements.
 2. Select a flight and axis. In **Ask Thyra**, choose an available reasoning level and type your question. Higher levels can take longer and use more of your ChatGPT allowance or credits.
-3. Read the preview under **Review data**. Choose **Edit** to change your question or **Send to Astra** to approve this request. The preview can include up to three earlier eligible Astra exchanges. **Review · Conversation** sends your message and that context without flight data. A flight review also includes the selected axis, a summary of readings and checks across axes, and relevant guide notes. The app excludes the original Blackbox file and your private Local AI conversation. Keep personal details out of your question.
+3. Read the preview under **Review data**. Choose **Edit** to change your question or **Send to Astra** to approve this request. **Review · Conversation** sends your message and up to twelve eligible earlier Astra exchanges without flight data. A technical flight review can include up to three earlier eligible Astra exchanges, the selected axis, a summary of readings and checks across axes, and relevant guide notes. The app excludes the original Blackbox file and your private Local AI conversation. Keep personal details out of your question.
 4. Compare **Measured facts** with the interpretation. SkyVitals reconstructs the cited values from your recording. Ask about pitch filter delay and Thyra can offer to open the matching graph when available. You choose whether to open it.
 
 **Which answer should I trust?** SkyVitals calculates the filter and tune ratings locally. Those ratings control direct assessments, and the app substitutes its own assessment if it detects a conflicting recommendation. Astra cannot clear a protective warning or change your flight controller settings. An explanation can still be wrong. Check the selected flight, axis and graph before acting.
@@ -257,14 +259,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R78 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R78/SkyVitals-R78-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R79 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R79/SkyVitals-R79-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R78 Beta is version 0.122.0, build 155. The ZIP is 20,365,834 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R79 Beta is version 0.123.0, build 156. The ZIP is 20,376,757 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R78-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R79-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-72a03e8fbeaefd7e98e82e6672ce8c7f2a48151963906e17a95292ce9ca7ff91
+e19f8e2dc246a4432e4a29432d6be0fc0ce3113b2d49b9c069e074ac2803295e
 ```
 
 ---
