@@ -4,11 +4,15 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R79 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R79/SkyVitals-R79-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R79) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R80 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R80/SkyVitals-R80-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R80) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R79** · Open a recording and press **⌘K**. Tell Thyra about a change of plans, switch topics and ask what you settled on. Thyra Pro and ChatGPT Astra can each use up to twelve recent exchanges in English conversation. Review each Astra request before sending. Your local chat stays on the Mac.
+**New in R80 · Talking FPV with Thyra**
+
+Open a recording and press **⌘K** to chat in English with Thyra, your FPV mentor. Try **“What is propwash?”** and follow up with **“Can you give me an example?”** Thyra explains it in the chat, without external links or source lists.
+
+**Pick up an earlier thread.** Tell Thyra about a change of plans, switch topics and ask what you settled on. Thyra Pro and ChatGPT Astra can each use up to twelve recent exchanges in English conversation. Review each Astra request before sending. Your local chat stays on the Mac.
 
 **Try a follow-up.** Tell Thyra **“My drone shakes on throttle.”** If she asks how it moves, try **“Slow rocking.”** When she asks which axis, **“Pitch”** is enough. [See the example](PILOT-GUIDE.md#continue-a-conversation)
 

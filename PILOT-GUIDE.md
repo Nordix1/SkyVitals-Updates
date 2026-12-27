@@ -37,7 +37,15 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Continue a conversation
 
-Open a flight and press **⌘K**. Try an English conversation with Thyra Pro on your Mac or ChatGPT Astra. Tell Thyra about a new quad, give it a nickname and change the name later. Talk about something else, then ask which name you chose.
+### Talking FPV with Thyra
+
+Press **⌘K** with a recording open and talk to Thyra in English. Try **“What is propwash?”** and then **“Can you give me an example?”** Tell her how your quad felt on the way down. You can ask for a simpler explanation and check the measured values against your flight.
+
+Curious about your FPV mentor? Ask **“Who taught you to read flight logs?”** and follow up with **“What did he teach you?”** Thyra tells her story in the chat. Replies come without external links or source lists.
+
+### Keep track of a change of plans
+
+Choose Thyra Pro on your Mac or ChatGPT Astra. Tell Thyra about a new quad, give it a nickname and change the name later. Talk about something else, then ask which name you chose.
 
 Each mode can use up to twelve of its own recent exchanges in casual chat. Long messages and privacy or safety checks may shorten this history. Type **start over** for a new topic. Your notes and open warnings stay in place.
 
@@ -231,7 +239,7 @@ Choose how Thyra answers on first launch. You can switch inside **Ask Thyra**. B
 
 Choose **Use Local AI** to use the offline guide immediately. SkyVitals checks for a compatible local Thyra Pro model. If needed, it downloads **5.68 GB** from Hugging Face and verifies the file. Allow at least 6.2 GB of free storage plus room for logs. We recommend 24 GB of unified memory for Thyra Pro. If setup stops, use **Retry** or **Retry setup** in **Local models**. The app respects an existing offline-only preference.
 
-For lessons without an open flight, choose **Ask Thyra → Workshop → FPV guide**. The explanations work offline. Following a video link opens YouTube.
+For lessons without an open flight, choose **Ask Thyra → Workshop → FPV guide**. The explanations work offline.
 
 **Teach Local** lets you save a short phrase that brings up a reviewed SkyVitals guide note. You can manage or forget it in **Thyra models**. Astra replies do not automatically train the local model.
 
@@ -259,14 +267,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R79 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R79/SkyVitals-R79-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R80 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R80/SkyVitals-R80-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R79 Beta is version 0.123.0, build 156. The ZIP is 20,376,757 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R80 Beta is version 0.124.0, build 157. The ZIP is 20,384,613 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R79-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R80-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-e19f8e2dc246a4432e4a29432d6be0fc0ce3113b2d49b9c069e074ac2803295e
+7e210a8b79bdde93880e3dbc2c32f3d4b46787ab93aba5f94062ebd26b712d30
 ```
 
 ---
