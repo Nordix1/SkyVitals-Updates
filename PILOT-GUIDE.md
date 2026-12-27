@@ -41,6 +41,7 @@ Press **⌘K** with a recording open. Try these questions offline.
 
 | Ask Thyra | How to read the answer |
 | --- | --- |
+| “What is pack sag?” | Get an offline explanation of voltage sag, then ask **“How do I check?”** for a practical follow-up. |
 | “How long did I fly?” | The time between the first and last decoded samples can include gaps and time on the ground. |
 | “What is roll P?” | Check the gain recorded in the log header. Later changes may affect what the controller actually used. |
 | “What are my RPM filter weights?” | The three settings correspond to the first, second and third harmonics. Use the [weight check](#check-rpm-filter-weights) to assess them under load. |
@@ -66,9 +67,25 @@ This is **stop 4 of 26**. None of the 26 roll stops was flagged. Select **Inspec
 
 ## Chirp tests
 
+Open the original Blackbox file. For an older saved flight, refresh the measurements from that file. In **PID response → Chirp assessment**, check **Test quality by axis** before interpreting the overshoot.
+
+Press **⌘K** and ask **“How good was my chirp test?”** Then ask **“What about yaw?”** to focus on one axis. Follow with **“Why?”** for the evidence or **“What next?”** for the next check. If Thyra flags a more urgent problem, resolve it before tuning.
+
+| What you see | What to check next |
+| --- | --- |
+| Consistent sweeps | Keep that test amplitude. Check response strength and overshoot at the same load. |
+| A motor command reached a limit | Check where the command touched its lower or upper bound. Repeated sweeps can agree even when the response is constrained. A limit alone cannot identify a faulty motor. |
+| Incomplete recovery | Check the 200 ms after the sweep. Allow time for the quad to settle before the next input. |
+| A gap in the frequency response | Check the input and gyro near the missing frequency. A gap alone gives no reason to increase amplitude. |
+| No verified series | Check the selected recording and the sweeps on that axis. A stored test setting alone cannot establish that the test ran. |
+
+**What does coherence mean?** Ask Thyra **“What is chirp coherence?”** offline. Coherence shows how consistently input and output relate at a given frequency. A high reading at the retained frequencies can coexist with missing points or motor command limits.
+
+### Try the pitch example
+
 ![Chirp results with pitch rated high and a request to check the active profile.](images/r61/chirp.png)
 
-**Chirp.bbl** has **four sweeps per axis**. Pitch overshoot is estimated at **7.3%**. The useful next step here is to verify the active profile. A low overshoot can also occur when the quad barely reaches the requested rate, so check response strength too.
+**Chirp.bbl** has **four usable sweeps per axis**. No motor command reaches a bound. Pitch overshoot is still **7.3%**. The useful next step here is to verify the active profile. A low overshoot can also occur when the quad barely reaches the requested rate, so check response strength too.
 
 - **Ordinary flight** uses tracking and qualifying stick releases. Repeated copies of the same release count once.
 - **Verified chirp** uses the measured sweeps. It can give a result without any sharp stick releases. **Recheck** means a motor command reached a limit.
@@ -221,14 +238,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R74 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R74/SkyVitals-R74-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R75 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R75/SkyVitals-R75-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R74 Beta is version 0.118.0, build 151. The ZIP is 20,061,878 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R75 Beta is version 0.119.0, build 152. The ZIP is 20,240,225 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R74-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R75-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-59f20c429f84df35e1690abe0232ba3f0bed74ab67ec8a840f80f94fa036959c
+9700d221f1057d563d956277e6e61f6e3324c6cc880cbc501936a757ca3b007b
 ```
 
 ---

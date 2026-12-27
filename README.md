@@ -4,13 +4,13 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R74 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R74/SkyVitals-R74-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R74) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R75 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R75/SkyVitals-R75-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R75) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R74** · Thyra reviews repeated RPM drops separately and reads PID gains, RPM filter weights and recording duration from the selected log. We also fixed a crash we saw in testing when asking about roll P.
+**New in R75** · Ask **“How good was my chirp test?”** Thyra checks roll, pitch and yaw separately. See whether the sweeps agree, a motor command hit a limit or part of the response is missing. Ordinary stick releases have their own assessment.
 
-In [Compare](PILOT-GUIDE.md#compare-flights), save how flight B felt compared with A. Then ask Thyra on B **“Did my change help?”** She can show what changed in the logs alongside your report.
+Try it offline with [Chirp.bbl](https://nordix1.github.io/SkyVitals-Updates/demo/Chirp.bbl). Press **⌘K**, ask the question above, then follow up with **“What about yaw?”**, **“Why?”** and **“What next?”** [How to read the results](PILOT-GUIDE.md#chirp-tests)
 
 ## Did a motor lose sync?
 
@@ -29,6 +29,8 @@ An RPM drop alone cannot prove ESC desync. If you lost control, keep the quad gr
 
 ## What else can I ask Thyra?
 
+- **“What is pack sag?”** Learn what a voltage dip under load means, even without a log.
+- **“Did my change help?”** In [Compare](PILOT-GUIDE.md#compare-flights), save how flight B felt compared with A. Ask on B to see the measurements alongside your report.
 - **“How long did I fly?”** See the span of the selected recording. Actual time airborne can differ.
 - **“What is roll P?”** Read the logged gain before considering a change.
 - **“Did you check the whole file?”** Review the recordings SkyVitals found and see where data is missing.
@@ -49,6 +51,8 @@ The fitted curve peaks **4.8% above target**. Did the quad also overshoot when t
 3. Press **⌘K** and ask Thyra **“How does my roll step response look?”** Then ask **“Do I need to change anything?”**
 
 ## What changed between chirp tests?
+
+Both simulated tests have four usable sweeps per axis. No motor command reached a limit, yet the first test still shows higher pitch overshoot. Test quality tells you whether the measurement is usable. Overshoot describes how the quad responded.
 
 | Pitch measurement | Chirp.bbl | Chirp-Repeat.bbl |
 | --- | ---: | ---: |
