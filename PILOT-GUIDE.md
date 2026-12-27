@@ -1,6 +1,6 @@
 # SkyVitals pilot guide
 
-[← Back to SkyVitals](README.md) · [Demo flights](#try-the-demo-flights) · [Motor check](#check-for-esc-desync) · [When to stop tuning](#when-to-stop-tuning) · [Compare flights](#compare-flights) · [Thyra setup](#local-ai-or-chatgpt-astra) · [Feedback](#rate-a-reply) · [Updates](#updates)
+[← Back to SkyVitals](README.md) · [Demo flights](#try-the-demo-flights) · [Follow-ups](#continue-a-conversation) · [Motor check](#check-for-esc-desync) · [When to stop tuning](#when-to-stop-tuning) · [Compare flights](#compare-flights) · [Thyra setup](#local-ai-or-chatgpt-astra) · [Feedback](#rate-a-reply) · [Updates](#updates)
 
 ## Try the demo flights
 
@@ -34,6 +34,21 @@ Choose a category in the left sidebar to see its views. Press **⌘/** for **Fin
 | What happened at a particular time? | **Overview → Flight timeline** and **Events** |
 
 Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight → Export report…** to save a report.
+
+## Continue a conversation
+
+In R76, open a flight and press **⌘K**. Give Thyra the details as you remember them. For example, if you felt a wobble, try this sequence in Local AI.
+
+| Your turn | What it adds |
+| --- | --- |
+| **“My drone shakes on throttle.”** | The symptom and when it happens |
+| **“Slow rocking.”** | The type of motion you felt |
+| **“Pitch.”** | The axis to inspect |
+| **“Only at full throttle.”** | The part of the flight to check |
+
+Your description gives Thyra a place to look. A log can only show what it captured. If the high-throttle section is missing, a quiet section elsewhere cannot settle the question. Use **Overview → Flight timeline** to find the manoeuvre and compare the pitch command, gyro and motor outputs.
+
+Local AI and [ChatGPT Astra](#ask-astra-about-a-flight) use the same SkyVitals measurements for the selected recording. A short follow-up can refer to the current check. When you switch recordings, confirm the new flight and axis. Review what you send before using Astra.
 
 ## Ask about the selected recording
 
@@ -238,14 +253,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R75 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R75/SkyVitals-R75-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R76 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R76/SkyVitals-R76-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R75 Beta is version 0.119.0, build 152. The ZIP is 20,240,225 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R76 Beta is version 0.120.0, build 153. The ZIP is 20,306,091 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R75-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R76-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-9700d221f1057d563d956277e6e61f6e3324c6cc880cbc501936a757ca3b007b
+f8c24b401bc3e7a2d5dddfc82a1c53387aca21d34b4385bc4e07cafca731c892
 ```
 
 ---

@@ -4,13 +4,13 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R75 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R75/SkyVitals-R75-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R75) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R76 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R76/SkyVitals-R76-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R76) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R75** · Ask **“How good was my chirp test?”** Thyra checks roll, pitch and yaw separately. See whether the sweeps agree, a motor command hit a limit or part of the response is missing. Ordinary stick releases have their own assessment.
+**New in R76** · Tell Thyra **“My drone shakes on throttle.”** If she asks how it moves, reply **“Slow rocking.”** When she asks which axis, **“Pitch”** is enough. You can add details without starting over. [Try a follow-up](PILOT-GUIDE.md#continue-a-conversation)
 
-Try it offline with [Chirp.bbl](https://nordix1.github.io/SkyVitals-Updates/demo/Chirp.bbl). Press **⌘K**, ask the question above, then follow up with **“What about yaw?”**, **“Why?”** and **“What next?”** [How to read the results](PILOT-GUIDE.md#chirp-tests)
+**Try it offline.** Open [Chirp.bbl](https://nordix1.github.io/SkyVitals-Updates/demo/Chirp.bbl), press **⌘K** and ask **“How good was my chirp test?”** Follow up with **“What about yaw?”**, **“Why?”** or **“What next?”** Thyra checks the sweeps separately from ordinary stick releases. [Read the results](PILOT-GUIDE.md#chirp-tests)
 
 ## Did a motor lose sync?
 
