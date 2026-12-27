@@ -37,11 +37,13 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Continue a conversation
 
-### Talking FPV with Thyra
+### Keeping the thread with Thyra
 
-Press **⌘K** with a recording open and talk to Thyra in English. Try **“What is propwash?”** and then **“Can you give me an example?”** Tell her how your quad felt on the way down. You can ask for a simpler explanation and check the measured values against your flight.
+With a recording open, press **⌘K** and chat in English. Try **“You’re great! Who taught you to tune?”** Thyra can answer a personal question even when you add a compliment. Follow up with **“What did he show you?”** She can tell you about a lesson from her mentor without making you repeat his role.
 
-Curious about your FPV mentor? Ask **“Who taught you to read flight logs?”** and follow up with **“What did he teach you?”** Thyra tells her story in the chat. Replies come without external links or source lists.
+Try **“Who taught you to fly?”** next. In Thyra’s story, her brother got her flying and her mentor taught her to read logs. Ask **“How did your first flight go?”** for the four-second version.
+
+For a flying question, try **“What is propwash?”** and then **“Can you give me an example?”** Replies come without external links or source lists.
 
 ### Keep track of a change of plans
 
@@ -267,14 +269,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R80 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R80/SkyVitals-R80-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R81 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R81/SkyVitals-R81-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R80 Beta is version 0.124.0, build 157. The ZIP is 20,384,613 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R81 Beta is version 0.125.0, build 158. The ZIP is 20,390,273 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R80-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R81-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-7e210a8b79bdde93880e3dbc2c32f3d4b46787ab93aba5f94062ebd26b712d30
+37869d87e4b6765b1c12587fbeaa89709d6c6317120fbce0b5e2291e56ccf122
 ```
 
 ---

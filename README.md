@@ -4,13 +4,13 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R80 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R80/SkyVitals-R80-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R80) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R81 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R81/SkyVitals-R81-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R81) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R80 · Talking FPV with Thyra**
+**New in R81 · Keeping the thread with Thyra**
 
-Open a recording and press **⌘K** to chat in English with Thyra, your FPV mentor. Try **“What is propwash?”** and follow up with **“Can you give me an example?”** Thyra explains it in the chat, without external links or source lists.
+Open a recording and press **⌘K**. Try **“You’re great! Who taught you to tune?”** Then ask **“What did he show you?”** Thyra picks up the question alongside the compliment and knows who you mean by “he”.
 
 **Pick up an earlier thread.** Tell Thyra about a change of plans, switch topics and ask what you settled on. Thyra Pro and ChatGPT Astra can each use up to twelve recent exchanges in English conversation. Review each Astra request before sending. Your local chat stays on the Mac.
 
