@@ -35,6 +35,17 @@ Choose a category in the left sidebar to see its views. Press **⌘/** for **Fin
 
 Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight → Export report…** to save a report.
 
+## Ask about the selected recording
+
+Press **⌘K** with a recording open. Try these questions offline.
+
+| Ask Thyra | How to read the answer |
+| --- | --- |
+| “How long did I fly?” | The time between the first and last decoded samples can include gaps and time on the ground. |
+| “What is roll P?” | Check the gain recorded in the log header. Later changes may affect what the controller actually used. |
+| “What are my RPM filter weights?” | The three settings correspond to the first, second and third harmonics. Use the [weight check](#check-rpm-filter-weights) to assess them under load. |
+| “What temperature did motor 3 reach?” | RPM and motor commands cannot establish motor temperature. An ESC temperature reading belongs to the controller. |
+
 ## Step response and stick releases
 
 These R61 views use the simulated **Freestyle.bbl** recording. Each answers a different question.
@@ -84,7 +95,7 @@ An ESC desync means the speed controller has lost track of the motor’s rotor t
 1. Open the original **.bbl** or **.bfl** file. If the file contains several recordings, ask **“Did you check the whole file?”** Select the recording that contains the incident. For an older saved flight, use **Flight actions → Refresh measurements…**.
 2. Ask **“Did I have an ESC desync?”** or name a motor and time, for example **“Did motor 3 lose sync at 3.25 s?”** Thyra checks the selected recording. Look for a large drop in reported RPM while the motor command stays high.
 3. Compare the requested motion with the gyro at that instant. If the quad still follows the command, check the RPM signal first. A sudden deviation makes lost thrust more plausible. A loose prop, mechanical fault or bad connection can look similar.
-4. Check the sequence. A shock before a drop can change the interpretation. If several readings vanish together, check shared telemetry and power. A commanded stop has a different signature. A voltage dip alone cannot establish a power cut.
+4. If Thyra flags several drops, review each timestamp separately. A shock before one drop can change how you interpret that event. If several readings vanish together, check shared telemetry and power. A commanded stop has a different signature. A voltage dip alone cannot establish a power cut.
 
 **Try it offline.** Download [A · RPM drop](https://nordix1.github.io/SkyVitals-Updates/demo/RPM-Drop.bbl) and [B · RPM drop with pitch movement](https://nordix1.github.io/SkyVitals-Updates/demo/RPM-Drop-Pitch.bbl). Open each in turn and ask the same desync question. These are separate 10-second simulations generated at 1 kHz. Both have an 80 ms drop in M3 at 3.25 s. Only B has the large pitch deviation. The samples demonstrate how the check works. Neither is a confirmed physical fault.
 
@@ -151,6 +162,10 @@ When both results are Good, motor temperatures stay normal and handling feels ri
 
 Select the older flight first in **Compare**. Check the timestamps, aircraft, propellers, pack and payload. Import order can be misleading. If you changed several settings at once, the comparison can show a difference without identifying which change caused it.
 
+In **Compare → Summary**, use **Pilot report for B** to record the symptom, what you changed and how the second flight felt. Select **Save report**. Open flight B and ask Thyra **“Did my change help?”** Reports stay on this Mac. **Gone on B** means you didn’t notice the symptom on that flight. A later flight may tell a different story.
+
+A report of heat, a motor drop, a worsening symptom or a problem that returned opens a safety review in B’s chat. Editing or clearing the report leaves that review open.
+
 In the demo pair, estimated pitch overshoot drops from **7.3%** to **3.5%** while the time to reach 50% of target rises from **22.3 ms** to **23.2 ms**. The simulation increases pitch damping while keeping the same PID settings. This illustrates the trade-off between overshoot and response time. It cannot tell you which gain to change on another quad.
 
 Ask **“What improved since the last flight?”** or **“Compare vibration at matching throttle and RPM.”** When the usual throttle band has fewer than five matched pairs, SkyVitals can show another band where the flights overlap. Treat that as a clue until you have comparable readings at the load you care about.
@@ -206,14 +221,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R73 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R73/SkyVitals-R73-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R74 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R74/SkyVitals-R74-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R73 Beta is version 0.117.0, build 150. The ZIP is 20,171,625 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R74 Beta is version 0.118.0, build 151. The ZIP is 20,061,878 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R73-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R74-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-25fdf1b5b94b3bc163d822dc63e2e0098ee212f5358d93d4f580dcc36e8f9e6b
+59f20c429f84df35e1690abe0232ba3f0bed74ab67ec8a840f80f94fa036959c
 ```
 
 ---

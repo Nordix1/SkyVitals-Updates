@@ -4,13 +4,17 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R73 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R73/SkyVitals-R73-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R73) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R74 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R74/SkyVitals-R74-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R74) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
+**New in R74** · Thyra reviews repeated RPM drops separately and reads PID gains, RPM filter weights and recording duration from the selected log. We also fixed a crash we saw in testing when asking about roll P.
+
+In [Compare](PILOT-GUIDE.md#compare-flights), save how flight B felt compared with A. Then ask Thyra on B **“Did my change help?”** She can show what changed in the logs alongside your report.
+
 ## Did a motor lose sync?
 
-Open a recording and ask **“Did I have an ESC desync?”** In R73, Thyra compares the reported motor speed with the motor command and the quad’s motion. She also checks for nearby voltage dips, telemetry errors and impacts when those readings are available.
+Open a recording and ask **“Did I have an ESC desync?”** Thyra compares reported motor speed, motor commands and the quad’s motion at each recorded drop she flags. A jolt just before one drop may explain very little about a later one. Ask about a specific moment with **“Did motor 3 lose sync at 3.25 s?”**
 
 In these two simulated logs, **motor 3 reports a 91% RPM drop for 80 ms** at 3.25 seconds. Its command stays at 60%. The difference is what the quad does next.
 
@@ -25,6 +29,8 @@ An RPM drop alone cannot prove ESC desync. If you lost control, keep the quad gr
 
 ## What else can I ask Thyra?
 
+- **“How long did I fly?”** See the span of the selected recording. Actual time airborne can differ.
+- **“What is roll P?”** Read the logged gain before considering a change.
 - **“Did you check the whole file?”** Review the recordings SkyVitals found and see where data is missing.
 - **“Is the 63 Hz pitch peak motor related?”** Check whether a peak follows motor speed and whether it repeats across comparable flights.
 - **“Did my RPM weight change help?”** [Preview a filter change](PILOT-GUIDE.md#preview-an-rpm-filter-change) and compare the next flight at a similar load.

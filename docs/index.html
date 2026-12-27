@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://nordix1.github.io/SkyVitals-Updates/media/share.jpg">
 <link rel="preload" href="media/skyvitals.jpg" as="image">
-<link rel="stylesheet" href="sky.css?v=73">
-<script defer src="sky.js?v=73"></script>
+<link rel="stylesheet" href="sky.css?v=74">
+<script defer src="sky.js?v=74"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -46,19 +46,19 @@
    <h1 id="headline">Stop guessing.<br>Start understanding<br><em>your quad.</em></h1>
    <p>Open a flight log and ask Thyra what happened. Check motor RPM, vibration and stick response before you change the tune.</p>
    <div class="buttons">
-    <a class="button" id="get-app" href="https://github.com/Nordix1/SkyVitals-Updates/releases/download/R73/SkyVitals-R73-Lite.zip"><svg aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>
+    <a class="button" id="get-app" href="https://github.com/Nordix1/SkyVitals-Updates/releases/download/R74/SkyVitals-R74-Lite.zip"><svg aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>
     <a class="button ghost" href="#demo">Try a demo flight</a>
    </div>
-   <div class="requirements">Free <span aria-hidden="true">·</span> <a id="release" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R73">R73 Beta</a> <span aria-hidden="true">·</span> Apple silicon <span aria-hidden="true">·</span> macOS 26+</div>
+   <div class="requirements">Free <span aria-hidden="true">·</span> <a id="release" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R74">R74 Beta</a> <span aria-hidden="true">·</span> Apple silicon <span aria-hidden="true">·</span> macOS 26+</div>
    <a class="watch" href="#tour" id="watch"><svg aria-hidden="true"><use href="#play"/></svg>Watch it in action <span>0:30</span></a>
   </div>
  </section>
  <section class="wrap motor-check" id="motors" aria-labelledby="motor-title">
   <div>
-   <div class="label">New in R73 · Motor check</div>
+   <div class="label">R74 · Repeated RPM drops</div>
    <h2 id="motor-title">Did a motor lose sync?</h2>
    <p>In both simulations, motor 3 reports a <strong>91% RPM drop for 80 ms</strong> while its command holds at 60%. Watch what happens to pitch.</p>
-   <p>Open each log and ask Thyra <strong>“Did I have an ESC desync?”</strong> The log can point to a loss of thrust. It can’t prove the ESC lost sync.</p>
+   <p>Ask Thyra <strong>“Did I have an ESC desync?”</strong> When a log shows several drops, she checks each flagged event separately. A drop alone can’t prove desync.</p>
    <a class="textlink" href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#check-for-esc-desync">How to read the motor check <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <div class="motor-logs">
@@ -124,7 +124,7 @@
    <a class="textlink" href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md">Open the pilot guide <svg aria-hidden="true"><use href="#out"/></svg></a></div>
    <dl>
     <dt>How do I install SkyVitals?</dt>
-    <dd>Check the <a id="notes" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R73">release notes</a>, unzip the download and move the app to Applications. See the <a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#updates">R73 checksum</a>. The beta is ad hoc signed and has no Apple notarization. macOS may block it. If you can’t verify its origin, leave it closed.</dd>
+    <dd>Check the <a id="notes" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R74">release notes</a>, unzip the download and move the app to Applications. See the <a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#updates">R74 checksum</a>. The beta is ad hoc signed and has no Apple notarization. macOS may block it. If you can’t verify its origin, leave it closed.</dd>
     <dt>Can I ask Thyra about a motor problem without a log?</dt>
     <dd>Yes. Try “What is an ESC desync?” for an offline explanation. To check a particular flight, open the original recording with motor commands, RPM, gyro and setpoint. Keep the quad grounded after any unexplained loss of control.</dd>
     <dt>Can I preview a change before flying?</dt>
