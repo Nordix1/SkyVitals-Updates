@@ -4,13 +4,13 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R81 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R81/SkyVitals-R81-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R81) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R82 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R82/SkyVitals-R82-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R82) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R81 · Keeping the thread with Thyra**
+**New in R82 · Following up with Thyra**
 
-Open a recording and press **⌘K**. Try **“You’re great! Who taught you to tune?”** Then ask **“What did he show you?”** Thyra picks up the question alongside the compliment and knows who you mean by “he”.
+Open a recording and press **⌘K**. If you told Thyra that motor 3 was missing RPM data, you can correct yourself with **“Sorry, I meant motor 2”**. She’ll ask whether the trace is blank for the whole flight or just briefly. Ask **“Why?”** to find out what to check next. [Try the conversation](PILOT-GUIDE.md#following-up-with-thyra)
 
 **Pick up an earlier thread.** Tell Thyra about a change of plans, switch topics and ask what you settled on. Thyra Pro and ChatGPT Astra can each use up to twelve recent exchanges in English conversation. Review each Astra request before sending. Your local chat stays on the Mac.
 

@@ -37,11 +37,20 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Continue a conversation
 
-### Keeping the thread with Thyra
+### Following up with Thyra
 
-With a recording open, press **⌘K** and chat in English. Try **“You’re great! Who taught you to tune?”** Thyra can answer a personal question even when you add a compliment. Follow up with **“What did he show you?”** She can tell you about a lesson from her mentor without making you repeat his role.
+Open a recording, press **⌘K** and choose **Local AI**. Try this example in English with no active motor warning.
 
-Try **“Who taught you to fly?”** next. In Thyra’s story, her brother got her flying and her mentor taught her to read logs. Ask **“How did your first flight go?”** for the four-second version.
+| You say | Thyra’s follow-up |
+| --- | --- |
+| “No RPM in my log. Can I still tune the RPM filter?” | She explains why the RPM signal matters. |
+| “I checked” | “Was RPM missing for one motor or for all of them?” |
+| “Only motor 3 is missing” | She suggests comparing motor 3 with the other RPM channels. |
+| “Sorry, I meant motor 2” | “Motor 2, got it. Is the RPM trace missing the whole time or just briefly?” |
+| “Why?” | “If the trace was there before the gap, you know that channel was being recorded. If it’s blank from the start, check the field list first.” |
+| “What next?” | “Look for the first valid RPM sample on motor 2. If there isn’t one, check whether Blackbox recorded that channel at all.” |
+
+The motor number comes from your correction. A gap in the trace alone cannot establish whether that motor lost thrust. An active motor warning can take priority over this example.
 
 For a flying question, try **“What is propwash?”** and then **“Can you give me an example?”** Replies come without external links or source lists.
 
@@ -269,14 +278,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R81 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R81/SkyVitals-R81-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R82 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R82/SkyVitals-R82-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R81 Beta is version 0.125.0, build 158. The ZIP is 20,390,273 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R82 Beta is version 0.126.0, build 159. The ZIP is 20,466,469 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R81-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R82-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-37869d87e4b6765b1c12587fbeaa89709d6c6317120fbce0b5e2291e56ccf122
+0146422e9539df1b7e47d3568db771bd018ee041f3dcd743a9a1532cf21c6e9b
 ```
 
 ---
