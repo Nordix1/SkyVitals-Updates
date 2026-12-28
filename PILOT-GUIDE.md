@@ -37,6 +37,16 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Continue a conversation
 
+### Following up on motor warnings
+
+Open [the simulated pitch example](https://nordix1.github.io/SkyVitals-Updates/demo/RPM-Drop-Pitch.bbl), press **⌘K** and choose **Local AI**.
+
+1. Ask **“What should I check first?”** Look for the drop in reported RPM on motor 3 at 3.25 seconds.
+2. Type **“what happend here”** with the missing letter. Thyra can connect the question to that same drop. The summary and follow-up use the same event time.
+3. Ask **“Did it desync?”** The pitch movement helps explain the warning, but the recording alone cannot confirm an ESC desync.
+
+**If you found a burnt motor**, tell Thyra what you saw and which motor it was. She keeps your report separate from the recorded RPM. Even a burnt motor does not establish that desync caused the damage. [Review the motor check](#check-for-esc-desync).
+
 ### Following up with Thyra
 
 Open a recording, press **⌘K** and choose **Local AI**. Try this example in English with no active motor warning.
@@ -278,14 +288,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R82 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R82/SkyVitals-R82-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R83 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R83/SkyVitals-R83-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R82 Beta is version 0.126.0, build 159. The ZIP is 20,466,469 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R83 Beta is version 0.127.0, build 160. The ZIP is 20,489,269 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R82-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R83-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-0146422e9539df1b7e47d3568db771bd018ee041f3dcd743a9a1532cf21c6e9b
+036f1c59fa597c122ad77a7d244d9f3e714d4e55dab073b92d0eb12db6a5d8e7
 ```
 
 ---
