@@ -10,7 +10,7 @@ function pickRelease(releases) {
     const tag = r.tag_name;
     if (typeof tag !== 'string' || !/^R[1-9][0-9]{1,5}$/.test(tag)) continue;
     const number = Number(tag.slice(1));
-    if (number < 84 || (latest && latest.number >= number)) continue;
+    if (number < 85 || (latest && latest.number >= number)) continue;
     const path = repo + 'download/' + tag + '/';
     const zip = 'SkyVitals-' + tag + '-Lite.zip';
     const ready = name => r.assets.some(a => a && a.name === name && a.state === 'uploaded' &&

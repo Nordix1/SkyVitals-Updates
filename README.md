@@ -4,13 +4,15 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R84 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R84/SkyVitals-R84-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R84) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R85 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R85/SkyVitals-R85-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R85) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R84 · Motor evidence and pilot reports**
+**New in R85 · Pilot corrections and motor warnings**
 
-After an RPM warning, ask **“what happend here”** and then **“Did the RPM come back?”** Thyra can distinguish how long the reading was low from how long it stayed at zero. If you found damage, tell her which motor you inspected. The recording and your report may point to different motors. [See the motor checks](PILOT-GUIDE.md#motor-evidence-and-pilot-reports)
+If you gave the wrong motor number, try **“Jeg mente motor 1”** in the same chat. Thyra updates which motor you reported. The log still shows the original RPM channel and time. If several motors report zero RPM together, check their commands during that interval. [See the motor checks](PILOT-GUIDE.md#pilot-corrections-and-motor-warnings)
+
+After a warning, even **“what happend here”** can take you back to the recorded drop.
 
 **Pick up an earlier thread.** Tell Thyra about a change of plans, switch topics and ask what you settled on. Thyra Pro and ChatGPT Astra can each use up to twelve recent exchanges in English conversation. Review each Astra request before sending. Your local chat stays on the Mac.
 

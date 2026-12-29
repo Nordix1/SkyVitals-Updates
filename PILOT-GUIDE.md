@@ -37,13 +37,29 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Continue a conversation
 
+### Pilot corrections and motor warnings
+
+**Correct a motor number.** If you reported damage on the wrong motor, correct it in the same chat while the report is open. Thyra recognizes more Norwegian descriptions of motor incidents. Here’s how a correction works when the log shows an RPM drop on motor 3 at 3.25 seconds.
+
+| What you say | What Thyra uses |
+| --- | --- |
+| “Motor 2 brant.” (Motor 2 burned.) | Your report of damage on motor 2. |
+| “Jeg mente motor 1.” (I meant motor 1.) | Motor 1 for your report. The recorded drop remains on motor 3 at 3.25 seconds. |
+
+The report stays open after a correction. If you saw smoke, describe it directly, for example **“Det kom røyk fra motor 2.”** A smoke report alone cannot establish the cause.
+
+**When several motors report zero RPM together**, match each motor number to its mean command in the order shown. Check when the readings dropped, how long they stayed at zero and whether they returned.
+
+The group warning requires at least two motors to report exactly zero for at least 50 ms while each receives at least 15% command. At least two other channels must still report speed. All channels must also have reported speed together for 30 ms within the preceding half second.
+
+On a quad, three or four simultaneous zero readings leave too few channels for this check. Look at the individual traces and any separate motor cutoff. Zero readings alone cannot confirm a physical stop.
+
 ### Motor evidence and pilot reports
 
 If you open a flight saved in an earlier version, use **Flight actions → Refresh measurements…** with the original log. Your pilot report stays with the recording.
 
 - **“Did the RPM come back?”** Compare the time below the threshold with the longest continuous zero reading. If the log ends during a drop, the last sample is the end of the evidence.
 - **“Did it desync?”** Thyra checks the command and the gyro before and during the drop. If the quad was already far from the requested rotation, that axis may not show whether the drop caused a new loss of control.
-- **“I meant motor one.”** Use a correction if you identified the wrong motor in a damage report. The measured RPM event keeps its own motor number and time.
 
 With **ChatGPT Astra** selected, follow a SkyVitals motor warning with **“what happend here”** in the same chat. Keep the flight and axis selected. Thyra checks the motor event on your Mac without sending that follow-up to ChatGPT.
 
@@ -302,14 +318,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R84 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R84/SkyVitals-R84-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R85 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R85/SkyVitals-R85-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R84 Beta is version 0.128.0, build 161. The ZIP is 20,567,982 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R85 Beta is version 0.129.0, build 162. The ZIP is 20,613,654 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R84-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R85-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-88fd8aec5076eb2d877ae29c87ee2b1de25c4d53780ec1ebd99fd0ad83c8833f
+fe74cb3373450ca2f255f0d1a837e9b4d31bf33ed0b97b2e896c68e485bca43b
 ```
 
 ---

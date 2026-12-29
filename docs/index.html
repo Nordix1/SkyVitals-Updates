@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://nordix1.github.io/SkyVitals-Updates/media/share.jpg">
 <link rel="preload" href="media/skyvitals.jpg" as="image">
-<link rel="stylesheet" href="sky.css?v=84">
-<script defer src="sky.js?v=84"></script>
+<link rel="stylesheet" href="sky.css?v=85">
+<script defer src="sky.js?v=85"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -46,19 +46,19 @@
    <h1 id="headline">Stop guessing.<br>Start understanding<br><em>your quad.</em></h1>
    <p>Tell Thyra how your quad felt. Talk through the flight with Thyra Pro on your Mac or with ChatGPT Astra, then check the traces together.</p>
    <div class="buttons">
-    <a class="button" id="get-app" href="https://github.com/Nordix1/SkyVitals-Updates/releases/download/R84/SkyVitals-R84-Lite.zip"><svg aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>
+    <a class="button" id="get-app" href="https://github.com/Nordix1/SkyVitals-Updates/releases/download/R85/SkyVitals-R85-Lite.zip"><svg aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>
     <a class="button ghost" href="#demo">Try a demo flight</a>
    </div>
-   <div class="requirements">Free <span aria-hidden="true">·</span> <a id="release" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R84">R84 Beta</a> <span aria-hidden="true">·</span> Apple silicon <span aria-hidden="true">·</span> macOS 26+</div>
+   <div class="requirements">Free <span aria-hidden="true">·</span> <a id="release" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R85">R85 Beta</a> <span aria-hidden="true">·</span> Apple silicon <span aria-hidden="true">·</span> macOS 26+</div>
    <a class="watch" href="#tour" id="watch"><svg aria-hidden="true"><use href="#play"/></svg>Watch it in action <span>0:30</span></a>
   </div>
  </section>
  <section class="wrap motor-check" id="motors" aria-labelledby="motor-title">
   <div>
-   <div class="label">R84 · Motor evidence and pilot reports</div>
+   <div class="label">R85 · Pilot corrections and motor warnings</div>
    <h2 id="motor-title">Did a motor lose sync?</h2>
    <p>In both simulations, motor 3 reports a <strong>91% RPM drop for 80 ms</strong> while its command holds at 60%. Watch what happens to pitch.</p>
-   <p>Ask <strong>“what happend here”</strong>, then “Did the RPM come back?” Thyra keeps a reported motor fault separate from the speed trace. A drop alone can’t confirm ESC desync.</p>
+   <p>Ask <strong>“what happend here”</strong> about the drop. If several motors report zero RPM together, a group warning can show their mean commands. It requires two other channels still reporting speed. A drop alone can’t confirm ESC desync.</p>
    <a class="textlink" href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#check-for-esc-desync">How to read the motor check <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <div class="motor-logs">
@@ -125,7 +125,7 @@
    <a class="textlink" href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md">Open the pilot guide <svg aria-hidden="true"><use href="#out"/></svg></a></div>
    <dl>
     <dt>How do I install SkyVitals?</dt>
-    <dd>Check the <a id="notes" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R84">release notes</a>, unzip the download and move the app to Applications. See the <a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#updates">R84 checksum</a>. The beta is ad hoc signed and has no Apple notarization. macOS may block it. If you can’t verify its origin, leave it closed.</dd>
+    <dd>Check the <a id="notes" href="https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R85">release notes</a>, unzip the download and move the app to Applications. See the <a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#updates">R85 checksum</a>. The beta is ad hoc signed and has no Apple notarization. macOS may block it. If you can’t verify its origin, leave it closed.</dd>
     <dt>Can I chat with Thyra offline?</dt>
     <dd>Yes. With a flight open, press <kbd>⌘K</kbd> and choose <strong>Local AI</strong>. Thyra Pro can use up to twelve recent exchanges in casual English chat on your Mac. ChatGPT Astra keeps its own context and shows you what it will send. If you mentioned the wrong motor while checking missing RPM data, try “Sorry, I meant motor 2”. Ask “Why?” to hear why the length of the gap matters. Thyra replies in chat without external links or source lists. The offline FPV guide is also available in Workshop.</dd>
     <dt>Do I have to repeat the whole question?</dt>
@@ -133,7 +133,7 @@
     <dt>Can I trust a chirp if I didn’t make any sharp stick movements?</dt>
     <dd>SkyVitals checks verified sweeps separately from ordinary stick releases. Ask <strong>“How good was my chirp test?”</strong> and follow up with <strong>“What about yaw?”</strong>, <strong>“Why?”</strong> or <strong>“What next?”</strong> A motor command can hit a limit even when the sweeps look consistent.</dd>
     <dt>What if I found a burnt motor?</dt>
-    <dd>Tell Thyra which motor you inspected. To correct the number, say “I meant motor one.” The recorded event stays on its original channel. Motor safety checks run on your Mac in both modes. <a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#motor-evidence-and-pilot-reports">Read about pilot reports.</a></dd>
+    <dd>Tell Thyra which motor you inspected. You can report damage in Norwegian and correct the number in the same chat. Try “Jeg mente motor 1.” The RPM event keeps its original channel and time. <a href="https://github.com/Nordix1/SkyVitals-Updates/blob/main/PILOT-GUIDE.md#pilot-corrections-and-motor-warnings">Read about pilot reports.</a></dd>
     <dt>Can I ask Thyra about a motor problem without a log?</dt>
     <dd>Yes. Try “What is an ESC desync?” or “What is pack sag?” for an offline explanation. To check a particular flight, open the original recording with motor commands, RPM, gyro and setpoint. Keep the quad grounded after any unexplained loss of control.</dd>
     <dt>Can I preview a change before flying?</dt>
