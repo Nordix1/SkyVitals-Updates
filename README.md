@@ -4,13 +4,13 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R83 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R83/SkyVitals-R83-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R83) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R84 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R84/SkyVitals-R84-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R84) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R83 · Following up on motor warnings**
+**New in R84 · Motor evidence and pilot reports**
 
-When Thyra flags an RPM drop, try **“what happend here”**. Even with the typo, she can follow the same motor event and keep its timestamp consistent. If you tell her a motor burned out, she treats that as your observation. The cause can still be uncertain. [Try the motor example](PILOT-GUIDE.md#following-up-on-motor-warnings)
+After an RPM warning, ask **“what happend here”** and then **“Did the RPM come back?”** Thyra can distinguish how long the reading was low from how long it stayed at zero. If you found damage, tell her which motor you inspected. The recording and your report may point to different motors. [See the motor checks](PILOT-GUIDE.md#motor-evidence-and-pilot-reports)
 
 **Pick up an earlier thread.** Tell Thyra about a change of plans, switch topics and ask what you settled on. Thyra Pro and ChatGPT Astra can each use up to twelve recent exchanges in English conversation. Review each Astra request before sending. Your local chat stays on the Mac.
 

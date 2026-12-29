@@ -37,6 +37,20 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Continue a conversation
 
+### Motor evidence and pilot reports
+
+If you open a flight saved in an earlier version, use **Flight actions → Refresh measurements…** with the original log. Your pilot report stays with the recording.
+
+- **“Did the RPM come back?”** Compare the time below the threshold with the longest continuous zero reading. If the log ends during a drop, the last sample is the end of the evidence.
+- **“Did it desync?”** Thyra checks the command and the gyro before and during the drop. If the quad was already far from the requested rotation, that axis may not show whether the drop caused a new loss of control.
+- **“I meant motor one.”** Use a correction if you identified the wrong motor in a damage report. The measured RPM event keeps its own motor number and time.
+
+With **ChatGPT Astra** selected, follow a SkyVitals motor warning with **“what happend here”** in the same chat. Keep the flight and axis selected. Thyra checks the motor event on your Mac without sending that follow-up to ChatGPT.
+
+An open report on another copy of the recording can also pause tuning. Review the report in the chat where you made it.
+
+**Compare filter delay.** For a four-second interval at matched throttle, the first and second halves may give different results. If two usable estimates differ by at least 1 ms, check the two halves before drawing conclusions from the combined value.
+
 ### Following up on motor warnings
 
 Open [the simulated pitch example](https://nordix1.github.io/SkyVitals-Updates/demo/RPM-Drop-Pitch.bbl), press **⌘K** and choose **Local AI**.
@@ -288,14 +302,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R83 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R83/SkyVitals-R83-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R84 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R84/SkyVitals-R84-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R83 Beta is version 0.127.0, build 160. The ZIP is 20,489,269 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R84 Beta is version 0.128.0, build 161. The ZIP is 20,567,982 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R83-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R84-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-036f1c59fa597c122ad77a7d244d9f3e714d4e55dab073b92d0eb12db6a5d8e7
+88fd8aec5076eb2d877ae29c87ee2b1de25c4d53780ec1ebd99fd0ad83c8833f
 ```
 
 ---
