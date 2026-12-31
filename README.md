@@ -4,11 +4,21 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R89 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R89/SkyVitals-R89-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R89) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R90 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R90/SkyVitals-R90-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R90) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R89 · Clearer follow-ups in Thyra**
+**New in R90 · Reading graphs and settings with Thyra**
+
+**Read a spectrum.** Say **“I’m looking at the roll gyro spectrum.”** Then ask **“What does the horizontal axis show?”** Moving right means higher frequency in Hz. For the timing of a vibration, check the time trace or spectrogram.
+
+**Check sample spacing.** Ask **“How many milliseconds apart are the recorded samples in this file?”** A spacing estimate from timestamps can differ from the nominal logging interval. Check for gaps before relying on the average.
+
+**Compare axes.** Ask **“What are the P gains on pitch, roll and yaw?”** Check the values against the active recording’s header. A P trace shows a changing contribution to the correction, while a P gain is a setting.
+
+Thyra can misunderstand a follow-up or miss a warning. Verify the evidence and inspect the aircraft before acting on advice.
+
+**R89 · Clearer follow-ups in Thyra**
 
 **Compare two noise plots.** Tell Thyra **“One FFT came from a much lower sample rate.”** Then ask **“How do I compare the noise fairly?”** Compare only the frequencies both logs cover. Match the axis, signal, throttle and spectrum settings.
 
