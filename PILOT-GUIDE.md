@@ -37,6 +37,14 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Continue a conversation
 
+### Correct a question without starting over
+
+With a flight open, ask **“What was the D gain on roll in this flight?”** Then say **“Actually I wanted P on that same axis, could you read that instead?”** Look for **roll P** in the reply. The value should match the active recording’s header. If that setting is missing or unclear, verify it in the configuration for that flight.
+
+Try **“I'm interested in a roll vibration at 70 Hz and its second harmonic.”** Follow with **“Could this recording show both of those?”** The two frequencies are 70 Hz and 140 Hz. A recording sampled at 250 Hz can represent the first frequency, but the second is above its 125 Hz limit. Being in range does not establish that a peak was present.
+
+Keep the conversation on one flight. When you change recordings, identify the signal again. If a reply loses the thread, state the axis and the measurement together.
+
 ### Follow a frequency or correct the axis
 
 Ask **“Is there a 300 Hz peak on yaw?”**, then **“Was it fixed by the filters?”** Open the suggested graph to inspect the same axis and band. A band average can miss a narrow peak. When the recording lacks comparable gyro signals, Thyra can explain what is missing. A spectrum for the whole interval cannot establish the time of an event on its own.
@@ -324,14 +332,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R87 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R87/SkyVitals-R87-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R88 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R88/SkyVitals-R88-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R87 Beta is version 0.131.0, build 164. The ZIP is 20,776,522 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R88 Beta is version 0.132.0, build 165. The ZIP is 20,848,897 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R87-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R88-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-78c5f8544bd3fa7925d04cfc233a1a235e151701e7cb954b5a6c3e5edaf7ce71
+04c5640ad230377cdd553dec61ce8ffa15dd435ad4b8906ffe9b0f6819e7594c
 ```
 
 ---
