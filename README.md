@@ -4,11 +4,21 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R88 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R88/SkyVitals-R88-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R88) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R89 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R89/SkyVitals-R89-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R89) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R88 · Follow-up questions in Thyra**
+**New in R89 · Clearer follow-ups in Thyra**
+
+**Compare two noise plots.** Tell Thyra **“One FFT came from a much lower sample rate.”** Then ask **“How do I compare the noise fairly?”** Compare only the frequencies both logs cover. Match the axis, signal, throttle and spectrum settings.
+
+**Check the recording.** With a flight open, ask **“How many samples per second did the file actually save?”** Check what the file recorded before using a high-frequency peak to judge your filters.
+
+**Follow up on damage.** If you say **“I snapped the end off one of the props on landing.”** and then ask **“Would a quick hover be okay?”**, the damage still matters. Keep the battery disconnected. Replace the propeller and inspect the hardware before any powered test.
+
+Thyra can still miss a detail or repeat a warning. Check the graph and aircraft yourself. A chat reply cannot clear an aircraft for flight.
+
+**R88 · Follow-up questions in Thyra**
 
 With a flight open, ask **“What was the D gain on roll in this flight?”** Then try **“Actually I wanted P on that same axis, could you read that instead?”** Thyra can carry the axis forward and look for roll P in the recording.
 

@@ -37,6 +37,16 @@ Use **Flight → Aircraft & notes…** to record your setup. Choose **Flight →
 
 ## Continue a conversation
 
+### Compare noise across two flights
+
+With the first flight open, ask **“How many samples per second did the file actually save?”** Write down the observed rate, if available. Repeat that check on the second flight. A gap in a recording can make a long interval misleading.
+
+Say **“One FFT came from a much lower sample rate.”** Then ask **“How do I compare the noise fairly?”** Compare the same axis and signal, with matching throttle, flight conditions and spectrum settings. Limit the comparison to frequencies both recordings can represent. For example, when comparing 250 Hz and 1,000 Hz recordings, stay below 125 Hz and within the limits of both displays. Comparing a wider band on only one flight can make it appear noisier.
+
+### Follow up after a damaged propeller
+
+If you report **“I snapped the end off one of the props on landing.”** and then ask **“Would a quick hover be okay?”**, keep the aircraft grounded. Disconnect the battery, replace the damaged propeller and inspect the hub, mount and motor before any powered test. A change of subject does not resolve damage.
+
 ### Correct a question without starting over
 
 With a flight open, ask **“What was the D gain on roll in this flight?”** Then say **“Actually I wanted P on that same axis, could you read that instead?”** Look for **roll P** in the reply. The value should match the active recording’s header. If that setting is missing or unclear, verify it in the configuration for that flight.
@@ -332,14 +342,14 @@ In R27 or later, choose **Check for Updates…** while online. Checking at launc
 
 **Check for Updates at Launch** is on by default in the app menu. A previous opt-out is preserved. Turning the option back on takes effect at the next launch. You can always choose **Check for Updates…** manually. GitHub receives standard network request information. SkyVitals sends no logs, conversations or feedback with update checks.
 
-**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R88 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R88/SkyVitals-R88-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
+**Manual installation** is also available if your updater is stuck or you use R26 or earlier. Wait for any running update to finish. Quit SkyVitals, [download the R89 ZIP](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R89/SkyVitals-R89-Lite.zip), then unzip it and replace **SkyVitals Flight Studio.app** in a writable Applications folder. Your saved flights and verified local model stay on this Mac.
 
-**Verify the download before opening it.** R88 Beta is version 0.132.0, build 165. The ZIP is 20,848,897 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
+**Verify the download before opening it.** R89 Beta is version 0.133.0, build 166. The ZIP is 20,925,531 bytes. The app is ad hoc signed and has no Apple notarization. If you cannot verify its origin, leave it closed.
 
-For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R88-Lite.zip` in Terminal. The SHA-256 should match this value.
+For a copy saved in Downloads, run `shasum -a 256 ~/Downloads/SkyVitals-R89-Lite.zip` in Terminal. The SHA-256 should match this value.
 
 ```text
-04c5640ad230377cdd553dec61ce8ffa15dd435ad4b8906ffe9b0f6819e7594c
+02513087cb9590616285de82e50e64f29009dd5ae8189abd88176f69027b24ba
 ```
 
 ---
