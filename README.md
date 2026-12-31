@@ -4,11 +4,19 @@
 
 Open a Betaflight Blackbox log on your Mac and ask **Thyra** what happened. Check how the quad followed your sticks, which vibrations reached the controller and what to inspect before your next flight.
 
-**[Download R85 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R85/SkyVitals-R85-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R85) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
+**[Download R87 Beta for Mac](https://github.com/Nordix1/SkyVitals-Updates/releases/download/R87/SkyVitals-R87-Lite.zip)** · [What’s new](https://github.com/Nordix1/SkyVitals-Updates/releases/tag/R87) · [Pilot guide](PILOT-GUIDE.md) · [Watch the 30-second tour](https://nordix1.github.io/SkyVitals-Updates/#tour)
 
 Free · Apple silicon · macOS 26 or later · [SkyVitals website](https://nordix1.github.io/SkyVitals-Updates/) · [Installation and checksum](PILOT-GUIDE.md#updates)
 
-**New in R85 · Pilot corrections and motor warnings**
+**New in R87 · Follow a finding with Thyra**
+
+Ask **“Is there a 300 Hz peak on yaw?”** and follow up with **“Was it fixed by the filters?”** Thyra checks the same axis and frequency band. A drop across the band alone cannot confirm that one specific peak disappeared.
+
+Try **“Sorry, pitch, not roll”** to correct a filter question. Ask for the ordinary step response separately from the chirp test. The new chirp review compares gyro tracking before and after filtering across matching sweeps. Reimport older logs to see these measurements.
+
+Thyra can miss slang or a short follow-up. If the answer drifts, include the axis, frequency and symptom in one question. Questions about possible damage can trigger a warning even when the damage is unconfirmed. Check the aircraft and the graphs before changing settings.
+
+**R85 · Pilot corrections and motor warnings**
 
 If you gave the wrong motor number, try **“Jeg mente motor 1”** in the same chat. Thyra updates which motor you reported. The log still shows the original RPM channel and time. If several motors report zero RPM together, check their commands during that interval. [See the motor checks](PILOT-GUIDE.md#pilot-corrections-and-motor-warnings)
 
